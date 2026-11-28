@@ -1,0 +1,407 @@
+/*
+ * Page layout for the GitHub Pages site. Tokens come from tokens.css and the shared pieces
+ * (.glass, .card, .btn, .pill, .table, .eyebrow) from base.css — the same "liquid glass" system as
+ * the extension. Only layout lives here; no new colours.
+ */
+
+/* ── Top bar ─────────────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: var(--s-3);
+  z-index: 20;
+  width: min(var(--max), calc(100% - 2rem));
+  margin: var(--s-3) auto 0;
+  border-radius: var(--r-pill);
+  background-color: var(--glass-fill-bar);
+  -webkit-backdrop-filter: var(--glass-filter-bar);
+  backdrop-filter: var(--glass-filter-bar);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: var(--track-snug);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand img {
+  border-radius: 7px;
+}
+.nav {
+  display: flex;
+  gap: var(--s-1);
+  margin-left: auto;
+}
+.nav a {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:hover {
+  color: var(--text);
+  background: var(--glass-tint-strong);
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.lang {
+  min-height: 36px;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--glass-tint-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.hero {
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: var(--s-6);
+  text-align: center;
+}
+.hero h1 {
+  max-width: 15ch;
+  margin-inline: auto;
+}
+.lead {
+  max-width: 62ch;
+  margin: 0 auto var(--s-5);
+  color: var(--muted);
+  font-size: var(--fs-lg);
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+}
+.soon {
+  margin: var(--s-4) 0 0;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2) var(--s-5);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.facts li::before {
+  content: '✓';
+  margin-right: 0.4rem;
+  color: var(--link);
+}
+
+/* ── Hero shot ───────────────────────────────────────────────────────────── */
+.shot-wrap {
+  max-width: 1080px;
+}
+.shot {
+  overflow: hidden;
+  padding: var(--s-2);
+  border-radius: var(--r-xl);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-lg);
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+.section {
+  padding-top: var(--section-y);
+}
+.section > h2 {
+  max-width: 22ch;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+}
+.feature {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1160 / 600;
+  object-fit: cover;
+  object-position: top left;
+  border-bottom: 1px solid var(--line);
+}
+.feature-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--s-5);
+}
+.feature-body p {
+  flex: 1;
+  color: var(--muted);
+}
+.feature-body .pill {
+  white-space: normal;
+}
+
+/* ── Keys ────────────────────────────────────────────────────────────────── */
+.keys {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--s-6);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--r-xl);
+}
+.keys h2 {
+  font-size: var(--fs-2xl);
+}
+.keys p {
+  color: var(--muted);
+}
+.key-list {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-content: start;
+}
+.key-list li {
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--glass-tint);
+}
+.key-list span {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.keys .hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* ── Compare ─────────────────────────────────────────────────────────────── */
+.compare-wrap {
+  margin-top: var(--s-5);
+  overflow-x: auto;
+}
+.compare {
+  min-width: 860px;
+  font-size: var(--fs-sm);
+}
+.compare th[scope='row'] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 11rem;
+  max-width: 13rem;
+  vertical-align: top;
+  font-weight: 650;
+  color: var(--text);
+  background: var(--glass-fill-thick);
+}
+.compare thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--glass-fill-thick);
+}
+@media (max-width: 760px) {
+  .compare th[scope='row'] {
+    min-width: 8.5rem;
+  }
+}
+.compare thead th {
+  vertical-align: bottom;
+}
+.compare thead a {
+  color: var(--text);
+}
+.compare td {
+  vertical-align: top;
+}
+.compare .us {
+  background: var(--accent-soft);
+}
+.compare thead .us {
+  color: var(--accent-soft-text);
+}
+.compare small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+/* Status is always written out: colour only adds to the word. */
+.st {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.st::before {
+  margin-right: 0.3rem;
+}
+.st-yes {
+  color: var(--link);
+}
+.st-yes::before {
+  content: '✓';
+}
+.st-partial {
+  color: var(--warn-text);
+}
+.st-partial::before {
+  content: '◐';
+}
+.st-no,
+.st-unknown {
+  color: var(--muted);
+}
+.st-no::before {
+  content: '–';
+}
+.st-unknown::before {
+  content: '?';
+}
+.section .hint {
+  margin-top: var(--s-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ── Install ─────────────────────────────────────────────────────────────── */
+.install {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--r-xl);
+}
+.install h2 {
+  font-size: var(--fs-2xl);
+}
+.steps {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding-left: 1.4rem;
+}
+.steps code,
+.install code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--line);
+}
+html[data-store='live'] #install {
+  display: none;
+}
+
+/* ── Contribute ──────────────────────────────────────────────────────────── */
+.contribute {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+.contribute .card {
+  display: block;
+  padding: var(--s-5);
+  color: var(--text);
+  text-decoration: none;
+}
+.contribute .card p {
+  margin: 0;
+  color: var(--muted);
+}
+.contribute .coffee {
+  border-color: var(--accent-line);
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+  margin-top: var(--section-y);
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-7);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.footer p {
+  max-width: 80ch;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+/* ── Legal page ──────────────────────────────────────────────────────────── */
+.legal {
+  max-width: 820px;
+  margin: var(--s-7) auto 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--r-xl);
+}
+.legal h1 {
+  font-size: var(--fs-3xl);
+}
+.legal h2 {
+  margin-top: var(--s-6);
+  font-size: var(--fs-xl);
+}
+.legal li {
+  margin-bottom: var(--s-2);
+}
+
+/* ── Small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+  .topbar-actions {
+    margin-left: auto;
+  }
+  .keys {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .brand span {
+    display: none;
+  }
+  .cta-row .btn {
+    width: 100%;
+  }
+}

@@ -8,9 +8,9 @@ A free Chrome extension for local SEO on Google Maps. It reads what Google Maps 
 
 > Source-available: free to use, modify and contribute; selling it is not allowed. See [LICENSE](LICENSE).
 
-<!-- Screenshots: add images to docs/screenshots/ and reference them here. -->
+**Website:** https://localxcrm.github.io/gmb-local-search-grid/ (English, Português, Español)
 
-_Screenshots coming soon._
+![The extension's side panel next to Google Maps, showing a geogrid heat map](site/assets/4-geogrid.webp)
 
 ## Features
 
@@ -28,6 +28,7 @@ _Screenshots coming soon._
 ## Install
 
 - **Chrome Web Store:** _link coming soon_ (`https://chromewebstore.google.com/detail/<id>`).
+- **Load unpacked (from a release):** download the `.zip` from the [latest release](https://github.com/localxcrm/gmb-local-search-grid/releases/latest), unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
 - **Load unpacked (from source):**
   1. Clone the repository (`git clone https://github.com/localxcrm/gmb-local-search-grid.git`) and build it (see [Development](#development)): `pnpm install && pnpm build`.
   2. Open `chrome://extensions`, turn on **Developer mode**.
@@ -83,6 +84,7 @@ The first `pnpm test:e2e` needs Chromium for Playwright: `pnpm --filter @gbp/e2e
 | `packages/geo`         | Grid geometry and rank metrics                                                                                |
 | `packages/shared`      | Zod schemas for messages and places, DataForSEO price table                                                   |
 | `tests/e2e`            | Playwright suite                                                                                              |
+| `site/`                | The product page on GitHub Pages (plain HTML, CSS and JS; no build)                                           |
 | `docs/`                | [Architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [design system](docs/DESIGN_EXTENSION.md) |
 
 ### Build settings (`WXT_API_BASE`)

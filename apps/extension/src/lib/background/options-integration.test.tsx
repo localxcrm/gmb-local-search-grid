@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { DEFAULT_PARSER_MAP } from '@gbp/maps-parser';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useVaultStatus } from '@/components/keys/useVaultStatus';
 import { ApiKeys } from '@/entrypoints/options/ApiKeys';
 import { createVaultClient, type VaultClient } from '@/lib/messaging/vault-client';
@@ -88,8 +88,9 @@ describe('options page with the real service worker', () => {
     await settle();
     expect(notice()).toContain('Saved');
     await click(card.querySelector('button[name="test"]'));
-    await settle();
-    expect(notice()).toBe('Connection OK.');
+    // Decrypting the key and the fake request take a few event-loop turns: wait for the
+    // answer instead of a fixed number of them, so a slow CI runner does not fail the test.
+    await vi.waitFor(() => expect(notice()).toBe('Connection OK.'), { timeout: 5000 });
 
     expect(net.requests.map((r) => r.url)).toEqual(['https://api.openai.com/v1/models']);
     expect(JSON.stringify(replies)).not.toContain(OPENAI_KEY);

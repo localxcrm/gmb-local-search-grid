@@ -1,0 +1,676 @@
+/*
+ * Global layer: reset, canvas, glass primitives and the shared component classes (.btn, .pill,
+ * .field, .notice, .card, .table, .state). The Astro components in src/components emit these
+ * classes, and so does the panel's DOM builder (src/lib/panel), so both stay in one visual system.
+ * Tokens live in ./tokens.css; usage rules in docs/DESIGN.md.
+ */
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.12;
+  letter-spacing: var(--track-snug);
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-display);
+  letter-spacing: var(--track-tight);
+  line-height: 1.04;
+}
+h2 {
+  font-size: var(--fs-3xl);
+  letter-spacing: var(--track-tight);
+}
+h3 {
+  font-size: 1.2rem;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--action);
+  color: var(--action-text);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ── Canvas ───────────────────────────────────────────────────────────────────────────────────
+   A fixed mesh of soft color fields plus film grain. No filter: blur() anywhere: the softness
+   comes from the radial gradients, so the layers stay cheap to composite. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+.backdrop i {
+  position: absolute;
+  display: block;
+}
+.backdrop .aurora {
+  width: 78vmax;
+  height: 78vmax;
+  border-radius: 50%;
+  animation: aurora-drift 46s var(--ease) infinite alternate;
+  animation-play-state: paused;
+}
+.backdrop .a1 {
+  top: -34vmax;
+  left: -22vmax;
+  background: radial-gradient(closest-side, var(--aurora-1), transparent);
+}
+.backdrop .a2 {
+  top: -26vmax;
+  right: -30vmax;
+  background: radial-gradient(closest-side, var(--aurora-2), transparent);
+  animation-duration: 58s;
+  animation-direction: alternate-reverse;
+}
+.backdrop .a3 {
+  bottom: -40vmax;
+  left: 18vmax;
+  background: radial-gradient(closest-side, var(--aurora-3), transparent);
+  animation-duration: 64s;
+}
+.backdrop .a4 {
+  top: 28vh;
+  left: -36vmax;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(closest-side, var(--aurora-4), transparent);
+  animation-duration: 72s;
+  animation-direction: alternate-reverse;
+}
+.backdrop .grain {
+  inset: 0;
+  background-image: url('assets/noise.svg');
+  background-size: 240px 240px;
+  opacity: var(--grain-opacity);
+}
+/* The drift only runs while the top of the page is on screen (set by src/lib/motion.ts). */
+html[data-aurora='run'] .backdrop .aurora {
+  animation-play-state: running;
+  will-change: transform;
+}
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7vmax, 5vmax, 0) scale(1.12);
+  }
+}
+
+/* ── Glass ────────────────────────────────────────────────────────────────────────────────────
+   .glass        default surface (cards, panels)
+   .glass-thick  centerpiece surfaces (pricing card, dialogs, legal paper)
+   .glass-tint   nested surface: translucent fill only, NO backdrop-filter
+   .glass-hover  adds a specular highlight that follows the pointer
+   :where() keeps specificity at zero so component styles can override anything. */
+:where(.glass, .card, .table-wrap) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-lg);
+  /* Fill and top light are separate properties so a component can change one of them. */
+  background-color: var(--glass-fill);
+  background-image: linear-gradient(180deg, var(--glass-top), transparent 9rem);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    var(--shadow-1),
+    inset 0 1px 0 var(--glass-glow);
+}
+:where(.glass-thick) {
+  background-color: var(--glass-fill-thick);
+  -webkit-backdrop-filter: var(--glass-filter-thick);
+  backdrop-filter: var(--glass-filter-thick);
+  box-shadow:
+    var(--shadow-2),
+    inset 0 1px 0 var(--glass-glow);
+}
+/* Specular edge: a 1px gradient ring, bright at the top-left, fading towards the bottom-right. */
+:where(.glass, .card)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    140deg,
+    var(--glass-edge-hi) 0%,
+    var(--glass-edge-lo) 32%,
+    transparent 55%,
+    var(--glass-edge-lo) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+:where(.glass-tint) {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--glass-tint);
+}
+/* Pointer-tracked sheen, painted between the fill and the content (--mx/--my set via CSSOM). */
+:where(.glass-hover)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    var(--glass-sheen),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity var(--d-base) var(--ease);
+  pointer-events: none;
+}
+:where(.glass-hover) {
+  transition:
+    transform var(--d-base) var(--ease),
+    box-shadow var(--d-base) var(--ease);
+}
+@media (hover: hover) {
+  :where(.glass-hover):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--shadow-2),
+      inset 0 1px 0 var(--glass-glow);
+  }
+  :where(.glass-hover):hover::after {
+    opacity: 1;
+  }
+}
+
+.card {
+  padding: 1.25rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--d-fast) var(--ease),
+    background-color var(--d-fast) var(--ease),
+    border-color var(--d-fast) var(--ease),
+    box-shadow var(--d-fast) var(--ease),
+    filter var(--d-fast) var(--ease);
+}
+.btn:active:not([disabled]) {
+  transform: translateY(1px) scale(0.985);
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--action-hi), var(--action));
+  color: var(--action-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(4 21 10 / 0.18),
+    0 1px 2px rgb(4 21 10 / 0.3),
+    0 10px 26px -10px rgb(22 163 74 / 0.7);
+}
+.btn-primary:hover {
+  filter: brightness(1.07) saturate(1.05);
+}
+.btn-secondary {
+  background: var(--glass-tint-strong);
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: inset 0 1px 0 var(--glass-glow);
+}
+.btn-secondary:hover {
+  border-color: var(--field-border);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+}
+.btn-ghost:hover {
+  background: var(--glass-tint-strong);
+}
+.btn-danger {
+  background: var(--danger-solid);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 8px 20px -10px rgb(198 40 40 / 0.7);
+}
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  font-size: var(--fs-sm);
+}
+.btn-lg {
+  min-height: 54px;
+  padding: 0.85rem 1.6rem;
+  font-size: 1.05rem;
+}
+.btn-block {
+  width: 100%;
+}
+/* Disabled: flat and neutral instead of faded, so the label stays readable (no opacity). */
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  background: var(--glass-tint);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  cursor: not-allowed;
+  filter: none;
+}
+
+/* ── Pills / badges ───────────────────────────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.65rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  background: var(--glass-tint-strong);
+  /* Full-strength text: pills also sit straight on the canvas, where muted text is not safe. */
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.pill-green {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  border-color: var(--accent-line);
+}
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  border-color: var(--warn-line);
+}
+.pill-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-line);
+}
+
+/* ── Forms ────────────────────────────────────────────────────────────────────────────────── */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field label,
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.input,
+.select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--field-border);
+  background-color: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+  box-shadow: inset 0 1px 2px light-dark(rgb(16 24 28 / 0.06), rgb(0 0 0 / 0.35));
+  transition:
+    border-color var(--d-fast) var(--ease),
+    box-shadow var(--d-fast) var(--ease);
+}
+.input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+.input:hover,
+.select:hover {
+  border-color: var(--text);
+}
+.input:focus-visible,
+.select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+  border-radius: var(--r-sm);
+}
+/* The arrow is drawn with gradients: the CSP has no data: images. */
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.05rem) 50%,
+    calc(100% - 0.75rem) 50%;
+  background-size:
+    0.32rem 0.32rem,
+    0.32rem 0.32rem;
+  background-repeat: no-repeat;
+}
+.select option {
+  background: var(--surface);
+  color: var(--text);
+}
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ── Notices ──────────────────────────────────────────────────────────────────────────────── */
+.notice {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-strong);
+  background: var(--glass-tint-strong);
+  font-size: 0.925rem;
+}
+.notice-warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  border-color: var(--warn-line);
+}
+.notice-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-line);
+}
+.notice-ok {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  border-color: var(--accent-line);
+}
+.notice-dismissible {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.notice-close {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  opacity: 0.75;
+}
+.notice-close:hover,
+.notice-close:focus-visible {
+  opacity: 1;
+}
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--link);
+  margin-bottom: 0.9rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 1.4rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ── Data tables ──────────────────────────────────────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r-md);
+}
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table thead th {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--glass-tint);
+  border-bottom-color: var(--line-strong);
+  white-space: nowrap;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.table tbody tr {
+  transition: background-color var(--d-fast) var(--ease);
+}
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--glass-tint);
+  }
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Scroll reveal (classes added by src/lib/motion.ts; without JS nothing is hidden) ─────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--d-slow) var(--ease),
+    transform var(--d-slow) var(--ease);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal[data-reveal='2'] {
+  transition-delay: 60ms;
+}
+.reveal[data-reveal='3'] {
+  transition-delay: 120ms;
+}
+.reveal[data-reveal='4'] {
+  transition-delay: 180ms;
+}
+
+/* ── Touch targets: at least 44 px on small screens ───────────────────────────────────────── */
+@media (max-width: 760px) {
+  .btn-sm,
+  .notice-close {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── User preferences ─────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .backdrop .aurora {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :where(.glass, .card)::before,
+  :where(.glass-hover)::after {
+    display: none;
+  }
+  .btn-secondary,
+  .pill,
+  .notice {
+    border-color: var(--field-border);
+  }
+}
+@media print {
+  .backdrop {
+    display: none;
+  }
+  :where(.glass, .card, .table-wrap) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #fff none;
+    box-shadow: none;
+    border-color: #c8cdd2;
+  }
+}

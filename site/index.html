@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GMB Local Search Grid: free local SEO extension for Google Maps</title>
+    <meta
+      name="description"
+      content="Free Chrome extension for local SEO on Google Maps: geogrid rank tracking, Teleport, categories on the list, profile, review and post audits. Bring your own keys, no account."
+    />
+    <link rel="canonical" href="https://localxcrm.github.io/gmb-local-search-grid/" />
+    <link rel="icon" href="assets/icon-128.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="GMB Local Search Grid: free local SEO extension for Google Maps"
+    />
+    <meta
+      property="og:description"
+      content="Geogrid rank tracking, Teleport, categories, profile, review and post audits, right inside Google Maps. Free and open to contributions."
+    />
+    <meta
+      property="og:image"
+      content="https://localxcrm.github.io/gmb-local-search-grid/assets/og.jpg"
+    />
+    <meta property="og:url" content="https://localxcrm.github.io/gmb-local-search-grid/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://localxcrm.github.io/gmb-local-search-grid/?lang=en"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt-BR"
+      href="https://localxcrm.github.io/gmb-local-search-grid/?lang=pt-BR"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://localxcrm.github.io/gmb-local-search-grid/?lang=es"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://localxcrm.github.io/gmb-local-search-grid/"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "GMB Local Search Grid",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://localxcrm.github.io/gmb-local-search-grid/",
+        "codeRepository": "https://github.com/localxcrm/gmb-local-search-grid"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="backdrop" aria-hidden="true">
+      <i class="aurora a1"></i><i class="aurora a2"></i><i class="aurora a3"></i
+      ><i class="aurora a4"></i>
+      <i class="grain"></i>
+    </div>
+
+    <header class="topbar glass">
+      <div class="topbar-in">
+        <a class="brand" href="./" aria-label="GMB Local Search Grid">
+          <img src="assets/icon-128.png" alt="" width="28" height="28" />
+          <span>GMB Local Search Grid</span>
+        </a>
+        <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#compare" data-i18n="nav.compare">Compare</a>
+          <a href="#contribute" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+        <div class="topbar-actions">
+          <label class="sr-only" for="lang" data-i18n="lang.label">Language</label>
+          <select id="lang" class="lang">
+            <option value="en">English</option>
+            <option value="pt-BR">Português</option>
+            <option value="es">Español</option>
+          </select>
+          <a
+            class="btn btn-secondary btn-sm"
+            href="https://github.com/localxcrm/gmb-local-search-grid"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero container">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Free Chrome extension · no account</p>
+        <h1 data-i18n="hero.title">Local SEO, right inside Google Maps.</h1>
+        <p class="lead" data-i18n="hero.lead">
+          See every business’s categories on the list, audit a profile in one click, check rankings
+          from any point on the map and turn them into a heat map. Free for good, with your own API
+          keys.
+        </p>
+        <div class="cta-row">
+          <!-- Store state: site.js swaps these when CWS_URL is set. -->
+          <a
+            id="cta-store"
+            class="btn btn-primary btn-lg"
+            href="#install"
+            hidden
+            data-i18n="cta.store"
+            >Add to Chrome, free</a
+          >
+          <a id="cta-zip" class="btn btn-primary btn-lg" href="#install" data-i18n="cta.install"
+            >Install it now</a
+          >
+          <a
+            class="btn btn-secondary btn-lg"
+            href="https://github.com/localxcrm/gmb-local-search-grid"
+            rel="noopener"
+            data-i18n="cta.github"
+          >
+            View on GitHub
+          </a>
+        </div>
+        <p id="store-soon" class="soon">
+          <span class="pill pill-warn" data-i18n="cta.soon"
+            >Coming soon to the Chrome Web Store</span
+          >
+        </p>
+        <ul class="facts" aria-label="Highlights" data-i18n-attr="aria-label:facts.label">
+          <li data-i18n="facts.free">100% free, no paid plan</li>
+          <li data-i18n="facts.keys">Your keys stay in your browser</li>
+          <li data-i18n="facts.langs">English, Português, Español</li>
+        </ul>
+      </section>
+
+      <!-- Hero shot -->
+      <div class="container shot-wrap">
+        <div class="shot glass glass-thick">
+          <img
+            src="assets/4-geogrid.webp"
+            alt="The extension's side panel next to Google Maps, showing a geogrid heat map of rankings"
+            width="1160"
+            height="600"
+            fetchpriority="high"
+            data-i18n-attr="alt:shot.alt"
+          />
+        </div>
+      </div>
+
+      <!-- Features -->
+      <section id="features" class="section container" aria-labelledby="features-title">
+        <p class="eyebrow" data-i18n="features.eyebrow">What it does</p>
+        <h2 id="features-title" data-i18n="features.title">
+          Five tools you use where you already work
+        </h2>
+        <div class="features">
+          <article class="feature glass">
+            <img
+              src="assets/1-categories.webp"
+              alt="Google Maps results list with each business's primary and secondary categories"
+              width="1160"
+              height="600"
+              loading="lazy"
+              data-i18n-attr="alt:f1.alt"
+            />
+            <div class="feature-body">
+              <h3 data-i18n="f1.title">Categories on the list</h3>
+              <p data-i18n="f1.body">
+                Search on Google Maps and every business shows its primary and secondary categories,
+                right on the results.
+              </p>
+              <span class="pill pill-green" data-i18n="tag.nokey">No key needed</span>
+            </div>
+          </article>
+          <article class="feature glass">
+            <img
+              src="assets/2-profile-audit.webp"
+              alt="Profile audit with Place ID, CID, coordinates and a completeness checklist"
+              width="1160"
+              height="600"
+              loading="lazy"
+              data-i18n-attr="alt:f2.alt"
+            />
+            <div class="feature-body">
+              <h3 data-i18n="f2.title">Profile audit in one click</h3>
+              <p data-i18n="f2.body">
+                Place ID, CID, coordinates and a completeness checklist, ready to copy. Reviews and
+                posts audits load everything the page has.
+              </p>
+              <span class="pill pill-green" data-i18n="tag.nokey">No key needed</span>
+            </div>
+          </article>
+          <article class="feature glass">
+            <img
+              src="assets/3-teleport.webp"
+              alt="Teleport: Google Maps results as seen from another point on the map"
+              width="1160"
+              height="600"
+              loading="lazy"
+              data-i18n-attr="alt:f3.alt"
+            />
+            <div class="feature-body">
+              <h3 data-i18n="f3.title">Teleport</h3>
+              <p data-i18n="f3.body">
+                Check where a business ranks from any point on the map, without leaving your desk.
+              </p>
+              <span class="pill pill-green" data-i18n="tag.nokey">No key needed</span>
+            </div>
+          </article>
+          <article class="feature glass">
+            <img
+              src="assets/4-geogrid.webp"
+              alt="Geogrid heat map of rankings around a business"
+              width="1160"
+              height="600"
+              loading="lazy"
+              data-i18n-attr="alt:f4.alt"
+            />
+            <div class="feature-body">
+              <h3 data-i18n="f4.title">Geogrid heat map</h3>
+              <p data-i18n="f4.body">
+                Rankings for up to five keywords across a grid, as a heat map: see exactly where you
+                win and where competitors take over.
+              </p>
+              <span class="pill" data-i18n="tag.dfs">DataForSEO key · about $0.002 per point</span>
+            </div>
+          </article>
+          <article class="feature glass">
+            <img
+              src="assets/5-local-scan.webp"
+              alt="Local Scan lining up competitors and the categories you are missing"
+              width="1160"
+              height="600"
+              loading="lazy"
+              data-i18n-attr="alt:f5.alt"
+            />
+            <div class="feature-body">
+              <h3 data-i18n="f5.title">Local Scan</h3>
+              <p data-i18n="f5.body">
+                Lines up every competitor on the list and flags the categories you are missing. AI
+                writes replies, posts and fixes with your own OpenAI or Anthropic key.
+              </p>
+              <span class="pill" data-i18n="tag.dfsai">DataForSEO / AI key</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Keys -->
+      <section id="keys" class="section container" aria-labelledby="keys-title">
+        <div class="keys glass glass-thick">
+          <div>
+            <p class="eyebrow" data-i18n="keys.eyebrow">Free, with your own keys</p>
+            <h2 id="keys-title" data-i18n="keys.title">
+              No middleman. You pay providers only for what you use.
+            </h2>
+            <p data-i18n="keys.body">
+              Categories, profile audit, reviews, posts and Teleport work with no key at all. Scans
+              use your own DataForSEO account; AI uses your own OpenAI or Anthropic key. Keys are
+              encrypted in your browser and go straight to the provider: never to us.
+            </p>
+          </div>
+          <ul class="key-list">
+            <li>
+              <strong>DataForSEO</strong>
+              <span data-i18n="keys.dfs">Geogrid, Local Scan and audits</span>
+              <a
+                class="btn btn-primary btn-sm"
+                href="https://try.dataforseo.com/7z1w3brh6oaj"
+                rel="noopener sponsored"
+                data-i18n="keys.dfsCta"
+                >Get your DataForSEO API key</a
+              >
+            </li>
+            <li>
+              <strong>OpenAI / Anthropic</strong>
+              <span data-i18n="keys.ai">AI replies, posts and suggestions</span>
+            </li>
+          </ul>
+          <p class="hint" data-i18n="keys.ref">
+            The DataForSEO link is a referral link: it helps keep this project going and costs you
+            nothing extra.
+          </p>
+        </div>
+      </section>
+
+      <!-- Compare -->
+      <section id="compare" class="section container" aria-labelledby="compare-title">
+        <p class="eyebrow" data-i18n="compare.eyebrow">How it compares</p>
+        <h2 id="compare-title" data-i18n="compare.title">What you get, and what it costs</h2>
+        <p class="muted" data-i18n="compare.intro">
+          Based on each vendor’s own public pages, read on November 28, 2026. Prices change: check
+          the vendor’s page before deciding. “Not stated” means their pages don’t say.
+        </p>
+        <div
+          class="table-wrap compare-wrap"
+          tabindex="0"
+          role="region"
+          aria-labelledby="compare-title"
+        >
+          <table class="table compare">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only" data-i18n="cmp.feature">Feature</span></th>
+                <th scope="col" class="us">GMB Local Search Grid</th>
+                <th scope="col">
+                  <a href="https://www.localfalcon.com/" rel="nofollow noopener">Local Falcon</a>
+                </th>
+                <th scope="col">
+                  <a href="https://www.brightlocal.com/" rel="nofollow noopener">BrightLocal</a>
+                </th>
+                <th scope="col">
+                  <a href="https://whitespark.ca/local-ranking-grids/" rel="nofollow noopener"
+                    >Whitespark</a
+                  >
+                </th>
+                <th scope="col">
+                  <a href="https://www.gmbeverywhere.com/" rel="nofollow noopener"
+                    >GMB Everywhere</a
+                  >
+                </th>
+                <th scope="col">
+                  <a href="https://localseo.to/" rel="nofollow noopener">localseo.to</a>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="row.type">Type</th>
+                <td class="us"><span data-i18n="cmp.type.ext">Chrome extension</span></td>
+                <td><span data-i18n="cmp.type.web">Web app</span></td>
+                <td><span data-i18n="cmp.type.web">Web app</span></td>
+                <td><span data-i18n="cmp.type.web">Web app</span></td>
+                <td><span data-i18n="cmp.type.ext">Chrome extension</span></td>
+                <td><span data-i18n="cmp.type.web">Web app</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.price">Cheapest paid plan</th>
+                <td class="us"><span data-i18n="cmp.price.us">Free</span></td>
+                <td><span data-i18n="cmp.price.lf">$24.99/mo</span></td>
+                <td><span data-i18n="cmp.price.bl">$41/mo or $369/yr</span></td>
+                <td><span data-i18n="cmp.price.ws">$10/mo</span></td>
+                <td><span data-i18n="cmp.price.ge">$30/mo or $180/yr per user</span></td>
+                <td><span data-i18n="cmp.price.ls">$249 once; $29/mo from Dec 16, 2026</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.free">Free option</th>
+                <td class="us">
+                  <span data-i18n="cmp.free.us"
+                    >Everything, always. Scan data at cost on your DataForSEO key (about $0.002 per
+                    point)</span
+                  >
+                </td>
+                <td><span data-i18n="cmp.free.lf">100 free credits</span></td>
+                <td><span data-i18n="cmp.free.bl">14-day trial</span></td>
+                <td><span data-i18n="cmp.free.ws">200 free credits</span></td>
+                <td><span data-i18n="cmp.free.ge">Free plan, 5 uses a month</span></td>
+                <td><span data-i18n="cmp.free.ls">None (14-day refund)</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.geogrid">Geogrid rank tracking</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.cats">Categories of any business</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.profile">Profile audit</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.reviews">Review audit</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.posts">Post audit</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.scan">Competitor scan</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.teleport">Rank from another location</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.ai">AI features</th>
+                <td class="us">
+                  <span class="st st-yes" data-i18n="st.yes">Yes</span
+                  ><small data-i18n="cmp.note.ownkey">With your key</small>
+                </td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-partial" data-i18n="st.partial">Partial</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.pdf">PDF report</th>
+                <td class="us">
+                  <span class="st st-partial" data-i18n="st.partial">Partial</span
+                  ><small data-i18n="cmp.note.print">Save as PDF from the print dialog</small>
+                </td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+                <td><span class="st st-unknown" data-i18n="st.unknown">Not stated</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="row.byok">Use your own API keys</th>
+                <td class="us"><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-no" data-i18n="st.no">Not listed</span></td>
+                <td><span class="st st-yes" data-i18n="st.yes">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" data-i18n-html="compare.foot">
+          Names are trademarks of their owners; we are not affiliated with any of them. Spotted
+          something wrong?
+          <a
+            href="https://github.com/localxcrm/gmb-local-search-grid/issues/new?template=bug_report.yml"
+            >Tell us on GitHub</a
+          >
+          and we’ll fix it.
+        </p>
+      </section>
+
+      <!-- Install (shown while not on the Web Store) -->
+      <section id="install" class="section container" aria-labelledby="install-title">
+        <div class="install glass">
+          <p class="eyebrow" data-i18n="install.eyebrow">Install</p>
+          <h2 id="install-title" data-i18n="install.title">Install it in four steps</h2>
+          <p class="muted" data-i18n="install.why">
+            Until it’s live on the Chrome Web Store, you can load it straight from GitHub.
+          </p>
+          <ol class="steps">
+            <li data-i18n-html="install.s1">
+              Download
+              <a href="https://github.com/localxcrm/gmb-local-search-grid/releases/latest"
+                >the latest release</a
+              >
+              (the <code>.zip</code> file) and unzip it.
+            </li>
+            <li data-i18n-html="install.s2">Open <code>chrome://extensions</code> in Chrome.</li>
+            <li data-i18n-html="install.s3">
+              Turn on <strong>Developer mode</strong> (top right).
+            </li>
+            <li data-i18n-html="install.s4">
+              Click <strong>Load unpacked</strong> and pick the unzipped folder. Then open Google
+              Maps.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Contribute -->
+      <section id="contribute" class="section container" aria-labelledby="contribute-title">
+        <p class="eyebrow" data-i18n="contribute.eyebrow">Made in the open</p>
+        <h2 id="contribute-title" data-i18n="contribute.title">Help make it better</h2>
+        <div class="contribute">
+          <a
+            class="card glass-hover"
+            href="https://github.com/localxcrm/gmb-local-search-grid"
+            rel="noopener"
+          >
+            <h3 data-i18n="c1.title">Code on GitHub</h3>
+            <p data-i18n="c1.body">
+              Read the code, fork it and send a pull request. Every change is reviewed before it
+              ships.
+            </p>
+          </a>
+          <a
+            class="card glass-hover"
+            href="https://github.com/localxcrm/gmb-local-search-grid/issues/new?template=feature_request.yml"
+          >
+            <h3 data-i18n="c2.title">Suggest an idea</h3>
+            <p data-i18n="c2.body">
+              Ask for a feature or an update, or report a bug. No code needed.
+            </p>
+          </a>
+          <a
+            class="card glass-hover coffee"
+            href="https://buymeacoffee.com/rodrigocamposdigital"
+            rel="noopener"
+          >
+            <h3 data-i18n="c3.title">Buy me a coffee ☕</h3>
+            <p data-i18n="c3.body">The extension is free. A coffee keeps it going.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p data-i18n-html="footer.license">
+        Source-available under
+        <a href="https://github.com/localxcrm/gmb-local-search-grid/blob/main/LICENSE"
+          >MIT + Commons Clause</a
+        >: free to use, change and share; selling it is not allowed.
+      </p>
+      <p data-i18n="footer.google">
+        Not affiliated with, endorsed or sponsored by Google LLC. Google and Google Maps are
+        trademarks of Google LLC.
+      </p>
+      <p class="footer-links">
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy policy</a>
+        <a href="https://github.com/localxcrm/gmb-local-search-grid" rel="noopener">GitHub</a>
+        <a href="https://buymeacoffee.com/rodrigocamposdigital" rel="noopener">Buy me a coffee</a>
+      </p>
+    </footer>
+
+    <script src="site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · GMB Local Search Grid</title>
+    <meta
+      name="description"
+      content="How the GMB Local Search Grid Chrome extension handles your data: everything stays in your browser, your keys go only to the providers you choose."
+    />
+    <link rel="canonical" href="https://localxcrm.github.io/gmb-local-search-grid/privacy.html" />
+    <link rel="icon" href="assets/icon-128.png" type="image/png" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true">
+      <i class="aurora a1"></i><i class="aurora a2"></i><i class="aurora a3"></i
+      ><i class="aurora a4"></i>
+      <i class="grain"></i>
+    </div>
+    <header class="topbar glass">
+      <div class="topbar-in">
+        <a class="brand" href="./">
+          <img src="assets/icon-128.png" alt="" width="28" height="28" />
+          <span>GMB Local Search Grid</span>
+        </a>
+        <div class="topbar-actions">
+          <a class="btn btn-secondary btn-sm" href="./">Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <article class="legal glass glass-thick">
+        <h1>Privacy policy</h1>
+        <p class="muted">Last updated: November 28, 2026</p>
+        <p>
+          This policy covers the GMB Local Search Grid Chrome extension (the “extension”). The short
+          version: the extension has no account and no server that stores your data. What you do in
+          it stays in your browser, and your API keys go only to the providers you choose.
+        </p>
+
+        <h2>1. Data that stays on your computer</h2>
+        <ul>
+          <li>
+            <strong>Map data.</strong> Business details the extension reads from Google Maps and
+            Google Search pages you open (categories, ratings, ids, coordinates, and the reviews and
+            posts the page loads). It reads only what the page itself loads. Review authors’ names
+            and photos are never read.
+          </li>
+          <li>
+            <strong>Your API keys.</strong> Keys for DataForSEO, OpenAI and Anthropic are encrypted
+            with AES-GCM using your browser’s WebCrypto and kept in extension storage. Only the
+            extension’s background service worker can decrypt them. If you set a PIN, the decryption
+            key is derived from it and kept only for the browser session.
+          </li>
+          <li>
+            <strong>History and settings.</strong> Geogrid results, saved review and post sets, and
+            your settings are stored in your browser’s IndexedDB and extension storage. Files you
+            export are saved by you, on your device.
+          </li>
+        </ul>
+
+        <h2>2. Requests the extension makes</h2>
+        <ul>
+          <li>
+            <strong>To the providers you set up.</strong> When you run a scan or use an AI feature,
+            the extension sends the request directly from your browser to DataForSEO, OpenAI or
+            Anthropic, with your key. Those providers handle the request under their own privacy
+            policies. We are not part of those requests and cannot see them.
+          </li>
+          <li>
+            <strong>Map tiles.</strong> The street map behind the Geogrid, Teleport and History
+            views is loaded from <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a>,
+            a free public map service built on OpenStreetMap data. Like any website, it can see your
+            IP address and which area of the map is shown; nothing else is sent to it (no business,
+            keyword, result or key, and no cookie). You can turn the base map off in the settings
+            (<em>Base map: None (plain grid)</em>).
+          </li>
+          <li>
+            <strong>Parser configuration.</strong> The extension periodically downloads a small
+            configuration file that tells it how to read Google Maps pages. The request carries no
+            cookie and no data about you or your work.
+          </li>
+          <li>
+            <strong>Website Audit.</strong> Only when you click it, the extension fetches the
+            website of the profile you have open, after Chrome asks your permission for that one
+            site, and gives the permission back when the audit ends.
+          </li>
+        </ul>
+        <p>
+          We do not sell your data, use it for advertising, or build profiles of you. The extension
+          has no analytics.
+        </p>
+
+        <h2>3. Chrome Web Store: Limited Use</h2>
+        <p>
+          The use of information received from the extension complies with the
+          <a
+            href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+            rel="noopener"
+            >Chrome Web Store User Data Policy</a
+          >, including the Limited Use requirements. Data is used only for the extension’s single
+          purpose, local SEO analysis in the browser; it is not transferred to third parties except
+          the providers you choose, not used for advertising, credit-worthiness or lending, and not
+          read by humans.
+        </p>
+
+        <h2>4. Deleting your data</h2>
+        <p>
+          Everything is on your computer and under your control. Delete saved scans in the History
+          tab, erase your keys in the settings (<em>Erase all keys</em>), or uninstall the extension
+          to remove everything.
+        </p>
+
+        <h2>5. Open source</h2>
+        <p>
+          You can check all of the above in the
+          <a href="https://github.com/localxcrm/gmb-local-search-grid">source code on GitHub</a>.
+        </p>
+
+        <h2>6. Contact</h2>
+        <p>
+          Questions or requests:
+          <a href="mailto:rodrigocamposdigital@gmail.com">rodrigocamposdigital@gmail.com</a>, or
+          <a href="https://github.com/localxcrm/gmb-local-search-grid/issues">open an issue</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer container">
+      <p>
+        Not affiliated with, endorsed or sponsored by Google LLC. Google and Google Maps are
+        trademarks of Google LLC.
+      </p>
+    </footer>
+  </body>
+</html>

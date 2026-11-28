@@ -1,0 +1,224 @@
+/*
+ * Design tokens ("liquid glass"). Documented in docs/DESIGN.md — keep both in sync.
+ * Light/dark follows the OS unless the user picked one (html[data-theme]); every color token uses
+ * light-dark(), so components never need a theme selector.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* ── Canvas: what the glass refracts ─────────────────────────────────────────────────────── */
+  --bg: light-dark(#eef2f1, #0a0d0f);
+  --aurora-1: light-dark(#c4ecd6, #0d5238); /* green */
+  --aurora-2: light-dark(#c0e4ec, #0a4652); /* petrol */
+  --aurora-3: light-dark(#d6dff5, #0e3350); /* deep blue */
+  --aurora-4: light-dark(#fbf2e2, #1a2129); /* pearl / slate */
+  --grain-opacity: 0.16;
+
+  /* ── Solid surfaces (fallbacks, opaque pieces such as the map mockups) ───────────────────── */
+  --surface: light-dark(#ffffff, #161b1f);
+  --surface-2: light-dark(#f1f4f3, #1e242a);
+  --border: light-dark(#dde3e2, #2a3138);
+  --border-strong: light-dark(#bfc8c7, #3e4750);
+
+  /* ── Text ────────────────────────────────────────────────────────────────────────────────── */
+  --text: light-dark(#12161a, #eef1f4);
+  --muted: light-dark(#454d57, #b7bfc9);
+  --faint: light-dark(#57606b, #a0a9b4);
+
+  /* ── Action: #16a34a and its lighter top. Text on it is near-black (5.7:1 at the darkest). ── */
+  --action: #16a34a;
+  --action-hi: #2bd168;
+  --action-text: #04150a;
+  /* Links also sit straight on the canvas: #0b5527 keeps 5.3:1 on the lightest aurora field. */
+  --link: light-dark(#0b5527, #62e594);
+  --accent-soft: light-dark(rgb(22 163 74 / 0.13), rgb(34 197 94 / 0.15));
+  --accent-soft-text: light-dark(#0c5127, #8cf0b3);
+  --accent-line: light-dark(rgb(22 163 74 / 0.45), rgb(74 222 128 / 0.4));
+
+  --danger: light-dark(#a51d14, #ff9d94);
+  --danger-solid: #c62828;
+  --danger-soft: light-dark(rgb(220 38 38 / 0.1), rgb(248 113 113 / 0.14));
+  --danger-line: light-dark(rgb(185 28 28 / 0.4), rgb(248 113 113 / 0.4));
+  --warn-text: light-dark(#6f4204, #fcd772);
+  --warn-soft: light-dark(rgb(234 179 8 / 0.18), rgb(234 179 8 / 0.14));
+  --warn-line: light-dark(rgb(161 98 7 / 0.4), rgb(234 179 8 / 0.38));
+
+  /* ── Heat map bands: 1–3, 4–10, 11–20, 20+ (same as the extension) ──────────────────────── */
+  --heat-1: #16a34a;
+  --heat-2: #eab308;
+  --heat-3: #f97316;
+  --heat-4: #dc2626;
+  --heat-ink: #0b0d0f;
+
+  /* ── Stylized map (illustration) ─────────────────────────────────────────────────────────── */
+  --map-land: light-dark(#eef0ea, #171c1a);
+  --map-block: light-dark(#e2e5dc, #1e2523);
+  --map-park: light-dark(#cfe8c9, #183326);
+  --map-water: light-dark(#bcd7ee, #12283a);
+  --map-road: light-dark(#ffffff, #323a41);
+  --map-road-edge: light-dark(#d6d9de, #232a30);
+  --map-major: light-dark(#fbe3a6, #4f4425);
+
+  /* ── Glass ───────────────────────────────────────────────────────────────────────────────── */
+  /* The fill is the "ink" layer that keeps text readable whatever sits behind the surface. */
+  --glass-fill: light-dark(rgb(255 255 255 / 0.58), rgb(21 26 30 / 0.54));
+  --glass-fill-thick: light-dark(rgb(255 255 255 / 0.76), rgb(19 24 28 / 0.7));
+  /* Light falling on the top of a surface: a short gradient over the fill. */
+  --glass-top: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.05));
+  --glass-fill-bar: light-dark(rgb(255 255 255 / 0.74), rgb(16 20 23 / 0.74));
+  /* Nested surfaces: a tint only, never a second backdrop-filter. */
+  --glass-tint: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.055));
+  --glass-tint-strong: light-dark(rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.09));
+  --glass-edge-hi: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.36));
+  --glass-edge-lo: light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05));
+  --glass-line: light-dark(rgb(16 24 28 / 0.08), rgb(255 255 255 / 0.07));
+  --glass-glow: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.07));
+  --glass-sheen: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1));
+  --glass-blur: 22px;
+  --glass-blur-thick: 34px;
+  --glass-blur-bar: 18px;
+  --glass-saturate: 1.7;
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  --glass-filter-thick: blur(var(--glass-blur-thick)) saturate(var(--glass-saturate));
+  --glass-filter-bar: blur(var(--glass-blur-bar)) saturate(var(--glass-saturate));
+
+  /* Hairlines drawn on top of glass. */
+  --line: light-dark(rgb(16 24 28 / 0.1), rgb(255 255 255 / 0.1));
+  --line-strong: light-dark(rgb(16 24 28 / 0.2), rgb(255 255 255 / 0.2));
+  /* Form control boundary: at least 3:1 against the surface (WCAG 1.4.11). */
+  --field-border: light-dark(rgb(16 24 28 / 0.5), rgb(255 255 255 / 0.44));
+  --field-bg: light-dark(rgb(255 255 255 / 0.82), rgb(8 11 13 / 0.5));
+
+  /* ── Elevation: always two layers (contact + ambient) ───────────────────────────────────── */
+  --shadow-1:
+    0 1px 2px light-dark(rgb(16 24 28 / 0.06), rgb(0 0 0 / 0.35)),
+    0 12px 32px -14px light-dark(rgb(16 24 28 / 0.2), rgb(0 0 0 / 0.6));
+  --shadow-2:
+    0 2px 6px light-dark(rgb(16 24 28 / 0.08), rgb(0 0 0 / 0.4)),
+    0 32px 72px -28px light-dark(rgb(16 24 28 / 0.32), rgb(0 0 0 / 0.75));
+  --halo:
+    0 0 0 1px light-dark(rgb(22 163 74 / 0.4), rgb(74 222 128 / 0.32)),
+    0 36px 90px -36px light-dark(rgb(22 163 74 / 0.5), rgb(34 197 94 / 0.55));
+
+  /* ── Focus ───────────────────────────────────────────────────────────────────────────────── */
+  --focus: light-dark(#0c5a2a, #8cf0b3);
+  --focus-halo: light-dark(rgb(255 255 255 / 0.9), rgb(4 21 10 / 0.85));
+
+  /* ── Shape ───────────────────────────────────────────────────────────────────────────────── */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* ── Space (4 px base) ───────────────────────────────────────────────────────────────────── */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+  --max: 1200px;
+
+  /* ── Type ────────────────────────────────────────────────────────────────────────────────── */
+  --font:
+    ui-sans-serif, system-ui, -apple-system, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 2.4vw, 1.875rem);
+  --fs-3xl: clamp(1.9rem, 3.8vw, 2.9rem);
+  --fs-display: clamp(2.35rem, 5.4vw, 4.25rem);
+  --track-tight: -0.035em;
+  --track-snug: -0.02em;
+  --track-caps: 0.09em;
+
+  /* ── Motion ──────────────────────────────────────────────────────────────────────────────── */
+  --d-fast: 150ms;
+  --d-base: 200ms;
+  --d-slow: 250ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Smaller blur radius on small screens: fewer pixels to sample, same look at that size. */
+@media (max-width: 760px) {
+  :root {
+    --glass-blur: 16px;
+    --glass-blur-thick: 22px;
+    --glass-blur-bar: 14px;
+  }
+}
+
+/*
+ * Solid fallback. Used when the browser has no backdrop-filter, when the user asked for less
+ * transparency, and when the user asked for more contrast. Same tokens, opaque values.
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-fill: var(--surface);
+    --glass-fill-thick: var(--surface);
+    --glass-fill-bar: var(--surface);
+    --glass-tint: var(--surface-2);
+    --glass-tint-strong: var(--surface-2);
+    --field-bg: var(--surface);
+    --glass-filter: none;
+    --glass-filter-thick: none;
+    --glass-filter-bar: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: var(--surface);
+    --glass-fill-thick: var(--surface);
+    --glass-fill-bar: var(--surface);
+    --glass-tint: var(--surface-2);
+    --glass-tint-strong: var(--surface-2);
+    --field-bg: var(--surface);
+    --glass-filter: none;
+    --glass-filter-thick: none;
+    --glass-filter-bar: none;
+    --glass-line: var(--border);
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --glass-fill: var(--surface);
+    --glass-fill-thick: var(--surface);
+    --glass-fill-bar: var(--surface);
+    --glass-tint: var(--surface-2);
+    --glass-tint-strong: var(--surface-2);
+    --field-bg: var(--surface);
+    --glass-filter: none;
+    --glass-filter-thick: none;
+    --glass-filter-bar: none;
+    --glass-line: var(--border-strong);
+    --glass-top: transparent;
+    --line: var(--border-strong);
+    --line-strong: light-dark(#6b757f, #9aa4ae);
+    --field-border: light-dark(#12161a, #eef1f4);
+    --muted: light-dark(#262c33, #dfe4ea);
+    --faint: light-dark(#333a42, #cdd3da);
+    --link: light-dark(#0a4a22, #9af5bd);
+    --aurora-1: var(--bg);
+    --aurora-2: var(--bg);
+    --aurora-3: var(--bg);
+    --aurora-4: var(--bg);
+    --grain-opacity: 0;
+  }
+}
