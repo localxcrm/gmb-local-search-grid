@@ -85,11 +85,10 @@ describe('options page with the real service worker', () => {
 
     await typeInto(card.querySelector('input[name="apiKey"]'), OPENAI_KEY);
     await click(card.querySelector('button[name="save"]'));
-    await settle();
-    expect(notice()).toContain('Saved');
+    // Encrypting and storing the key take a few event-loop turns: wait for the answer
+    // instead of a fixed number of them, so a slow CI runner does not fail the test.
+    await vi.waitFor(() => expect(notice()).toContain('Saved'), { timeout: 5000 });
     await click(card.querySelector('button[name="test"]'));
-    // Decrypting the key and the fake request take a few event-loop turns: wait for the
-    // answer instead of a fixed number of them, so a slow CI runner does not fail the test.
     await vi.waitFor(() => expect(notice()).toBe('Connection OK.'), { timeout: 5000 });
 
     expect(net.requests.map((r) => r.url)).toEqual(['https://api.openai.com/v1/models']);
