@@ -73,6 +73,8 @@ jobs:
           name: extension-zip
           path: apps/extension/.output/*.zip
           if-no-files-found: error
+          # .output starts with a dot: upload-artifact skips hidden paths unless told otherwise.
+          include-hidden-files: true
           retention-days: 14
 
   e2e:
