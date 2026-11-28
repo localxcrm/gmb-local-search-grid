@@ -1,0 +1,16 @@
+{
+  "name": "Padaria Lua Inventada",
+  "primaryCategory": "Padaria",
+  "categories": ["Padaria", "Cafeteria", "Confeitaria"],
+  "placeId": "ChIJSyntheticPadariaLua0001",
+  "cid": "16406829232824261652",
+  "featureId": "0x94ce59a1b2c3d4e5:0xe3b0c44298fc1c14",
+  "kgId": "/g/11synthetic01",
+  "lat": -23.5617,
+  "lng": -46.6559,
+  "address": "Rua Ficticia, 123 - Vila Inventada, Cidade Exemplo - EX, 00000-000",
+  "phone": "+55 11 5555-0101",
+  "website": "https://padaria-lua-inventada.example",
+  "rating": 4.6,
+  "reviewCount": 128
+}

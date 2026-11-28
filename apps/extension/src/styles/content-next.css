@@ -1,0 +1,295 @@
+/*
+ * The blocks drawn on Google Maps and Search, inside a closed Shadow DOM. Imported as
+ * text (`?raw`) by the two content scripts and adopted through `adoptedStyleSheets`,
+ * so nothing is added to the page's own styles and no file is exposed to it.
+ * `?raw`, not `?inline`: this text must reach the browser as written. The build would
+ * rewrite `light-dark()` into variables that only exist where the stylesheet itself
+ * sets `color-scheme`, and here the scheme is the page's.
+ * The class names and the host attributes are the ones src/lib/ui/badges.ts and
+ * src/lib/content/mounts.ts write.
+ *
+ * Same language as the extension pages (pills, 12 px controls, graphite and the
+ * action green), tuned for someone else's page:
+ * - readable on a white and on a dark page: every piece of text sits on a surface
+ *   of its own (card, pill or button), never straight on the page. When the page
+ *   declares a dark colour scheme (Search in dark mode), the surfaces go dark with
+ *   it; a page that declares nothing (Maps) gets the light ones. The scheme comes
+ *   from CSS inheritance alone: no script reads the page;
+ * - no backdrop-filter and no animation: Maps is already heavy, and these blocks
+ *   repeat on every result of a list;
+ * - plain values: the shadow root does not see the tokens of our pages.
+ * Contrast, light: ink on the surface 18.3:1, muted 6.4:1, action text 7.1:1, white
+ * on the primary fill 5.0:1, button border 3.5:1. Dark: ink 14.9:1, muted 7.1:1,
+ * action text 9.4:1, dark ink on the primary fill 7.5:1, button border 4.4:1.
+ */
+
+:host {
+  all: initial;
+
+  --gme-ink: #101614;
+  --gme-ink-3: #56625d;
+  --gme-line: rgb(16 24 20 / 0.14);
+  --gme-line-strong: rgb(16 24 20 / 0.24);
+  --gme-control-border: #7f8b86;
+  --gme-surface: #ffffff;
+  --gme-surface-2: #f5f7f6;
+  --gme-action: #15803d;
+  --gme-action-hover: #166534;
+  --gme-action-text: #166534;
+  --gme-action-soft: #f0fdf4;
+  --gme-on-action: #ffffff;
+  --gme-focus: #15803d;
+
+  color: var(--gme-ink);
+  font:
+    500 12px/1.3 ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The scheme of the page (its meta tag or an ancestor's `color-scheme`), taken back
+ * after the reset above. A browser without `light-dark()` keeps the light values.
+ */
+@supports (color: light-dark(#000, #fff)) {
+  :host {
+    color-scheme: inherit;
+
+    --gme-ink: light-dark(#101614, #f1f5f3);
+    --gme-ink-3: light-dark(#56625d, #a1ada8);
+    --gme-line: light-dark(rgb(16 24 20 / 0.14), rgb(255 255 255 / 0.14));
+    --gme-line-strong: light-dark(rgb(16 24 20 / 0.24), rgb(255 255 255 / 0.26));
+    --gme-control-border: light-dark(#7f8b86, #7b8782);
+    --gme-surface: light-dark(#ffffff, #1b211f);
+    --gme-surface-2: light-dark(#f5f7f6, #151b19);
+    --gme-action: light-dark(#15803d, #22c55e);
+    --gme-action-hover: light-dark(#166534, #4ade80);
+    --gme-action-text: light-dark(#166534, #4ade80);
+    --gme-action-soft: light-dark(#f0fdf4, #1c3326);
+    --gme-on-action: light-dark(#ffffff, #04210f);
+    --gme-focus: light-dark(#15803d, #4ade80);
+  }
+}
+
+/* Profile block, inserted right after the business name. */
+:host([data-variant='profile']) {
+  display: block;
+  margin: 6px 0 8px;
+}
+
+:host([data-variant='profile'][data-floating]) {
+  position: fixed;
+  bottom: 24px;
+  left: 16px;
+  z-index: 2147483646;
+  max-width: 360px;
+}
+
+/* A quiet card: its surface to a trace of graphite, hairline, a green edge that marks it as ours. */
+.gme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--gme-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--gme-surface), var(--gme-surface-2));
+  box-shadow:
+    inset 3px 0 0 var(--gme-action),
+    0 1px 2px rgb(16 24 20 / 0.06);
+}
+
+:host([data-floating]) .gme-card {
+  box-shadow:
+    inset 3px 0 0 var(--gme-action),
+    0 2px 4px rgb(16 24 20 / 0.08),
+    0 14px 32px -10px rgb(16 24 20 / 0.28);
+}
+
+.gme-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Category pill. */
+.gme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--gme-line-strong);
+  border-radius: 999px;
+  background: var(--gme-surface);
+  color: var(--gme-ink);
+  white-space: nowrap;
+}
+
+/* The primary category: solid, heavier and starred (the star is in the text). */
+.gme-primary {
+  border-color: var(--gme-action);
+  background: var(--gme-action);
+  color: var(--gme-on-action);
+  font-weight: 600;
+}
+
+.gme-muted {
+  border-style: dashed;
+  color: var(--gme-ink-3);
+}
+
+.gme-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Shortcut button: the secondary button of the kit, small. */
+.gme-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border: 1px solid var(--gme-control-border);
+  border-radius: 10px;
+  background: var(--gme-surface);
+  box-shadow: 0 1px 1px rgb(16 24 20 / 0.05);
+  color: var(--gme-action-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gme-action:hover {
+  border-color: var(--gme-action);
+  background: var(--gme-action-soft);
+}
+
+.gme-action:focus-visible,
+.gme-more:focus-visible,
+.gme-analyze:focus-visible {
+  outline: 2px solid var(--gme-focus);
+  outline-offset: 2px;
+}
+
+/*
+ * Block on each result of a list: categories and shortcuts. It sits in the flow of
+ * the result's card, under its content, and lets every click through to the result
+ * (the link that covers the card) except on its own buttons.
+ */
+:host([data-variant='chip']) {
+  display: block;
+  pointer-events: none;
+}
+
+/* Inside a Maps result card: above the link that covers the whole card. */
+:host([data-variant='chip'][data-placement='card']) {
+  position: relative;
+  z-index: 1;
+  margin: -4px 24px 12px;
+}
+
+:host([data-variant='chip'][data-placement='inline']) {
+  margin: 4px 0;
+}
+
+.gme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.gme-list .gme-cats {
+  gap: 4px;
+}
+
+.gme-list .gme-chip {
+  max-width: 100%;
+  padding: 2px 8px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.gme-more {
+  border-color: var(--gme-control-border);
+  border-style: dashed;
+  color: var(--gme-action-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gme-more:hover {
+  border-color: var(--gme-action);
+  background: var(--gme-action-soft);
+}
+
+.gme-list .gme-actions {
+  gap: 4px;
+}
+
+.gme-list .gme-action {
+  min-height: 22px;
+  padding: 1px 8px;
+  border-radius: 9px;
+  pointer-events: auto;
+}
+
+/* "Analyze" button in only-on-click mode: the primary button of the kit, as a pill. */
+:host([data-variant='analyze']) {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  z-index: 2147483646;
+}
+
+.gme-analyze {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gme-action);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 2px 4px rgb(16 24 20 / 0.16),
+    0 10px 24px -8px rgb(21 128 61 / 0.6);
+  color: var(--gme-on-action);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gme-analyze:hover {
+  background: var(--gme-action-hover);
+}
+
+/* More contrast asked for: full-strength borders, no soft text. */
+@media (prefers-contrast: more) {
+  :host {
+    --gme-ink-3: var(--gme-ink);
+    --gme-line: var(--gme-ink);
+    --gme-line-strong: var(--gme-ink);
+    --gme-control-border: var(--gme-ink);
+  }
+}
+
+/* Windows high contrast: let the system colours through, keep the shapes. */
+@media (forced-colors: active) {
+  .gme-card,
+  .gme-chip,
+  .gme-action,
+  .gme-analyze {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

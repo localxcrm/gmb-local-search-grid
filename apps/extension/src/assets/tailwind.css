@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/*
+ * Design system of the extension pages (docs/DESIGN_EXTENSION.md): tokens and the
+ * `ui-*` classes used by src/components/ui. The print base (src/styles/print.css,
+ * imported by the report page alone) and the in-page blocks
+ * (src/styles/content-next.css, adopted as text by the content scripts) are NOT
+ * imported here on purpose.
+ */
+@import '../styles/index.css';
+
+/* The review gallery is a development page: its classes stay out of the extension CSS. */
+@source not '../../design-gallery';

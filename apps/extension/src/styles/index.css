@@ -1,0 +1,10 @@
+/*
+ * The design system of the extension pages, in the order it must load:
+ * tokens, page roots and glass, then the `ui-*` classes of src/components/ui.
+ * Import it after `tailwindcss`. Reference: docs/DESIGN_EXTENSION.md.
+ */
+@import './tokens.css';
+@import './base.css';
+@import './ui-shell.css';
+@import './ui-controls.css';
+@import './ui-data.css';

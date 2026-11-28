@@ -1,0 +1,224 @@
+/*
+ * Styles of the review gallery. Same pipeline as the extension pages (Tailwind 4 plus
+ * the design system), with the print base added so it can be reviewed here.
+ * Everything specific to the gallery is prefixed `g-`.
+ */
+@import 'tailwindcss';
+@import '../src/styles/index.css';
+@import '../src/styles/print.css';
+
+@source '../src/components/ui';
+
+@layer components {
+  .g-overview {
+    --page-width: 1180px;
+  }
+
+  .g-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: var(--space-2);
+  }
+
+  .g-swatch {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--text-caption);
+  }
+
+  .g-swatch__chip {
+    height: 44px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+  }
+
+  .g-swatch__name {
+    overflow: hidden;
+    color: var(--color-ink);
+    font-family: var(--font-code);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .g-swatch__value {
+    color: var(--color-ink-3);
+  }
+
+  .g-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .g-stack {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .g-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .g-label {
+    color: var(--color-ink-3);
+    font-family: var(--font-code);
+    font-size: var(--text-caption);
+  }
+
+  .g-icon {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 92px;
+    padding: var(--space-2) 0;
+    color: var(--color-ink);
+    font-size: var(--text-caption);
+  }
+
+  .g-radius {
+    display: grid;
+    place-content: center;
+    width: 84px;
+    height: 56px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    font-size: var(--text-caption);
+  }
+
+  .g-shadow {
+    display: grid;
+    place-content: center;
+    width: 132px;
+    height: 64px;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-solid);
+    font-size: var(--text-caption);
+  }
+
+  /* The same block twice, each half forcing one theme. */
+  .g-both {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .g-theme {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    min-width: 0;
+    padding: var(--space-4);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(ellipse 120% 60% at 0% 0%, var(--aurora-1), transparent 72%),
+      radial-gradient(ellipse 95% 55% at 100% 30%, var(--aurora-2), transparent 72%),
+      radial-gradient(ellipse 110% 55% at 68% 100%, var(--aurora-3), transparent 72%),
+      var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* A screen in an iframe: a real viewport of that width. */
+  .g-frames {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .g-frame {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .g-frame iframe {
+    display: block;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* A stand-in for a result page of the host site, to preview the injected blocks. */
+  .g-host-page {
+    display: grid;
+    gap: 14px;
+    max-width: 408px;
+    padding: 16px 0;
+    background: #ffffff;
+    color: #202124;
+    color-scheme: light;
+    font:
+      14px/1.4 Roboto,
+      Arial,
+      sans-serif;
+  }
+
+  .g-host-result {
+    display: grid;
+    gap: 4px;
+    padding: 0 24px 12px;
+    border-bottom: 1px solid #e8eaed;
+  }
+
+  .g-host-result h3 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .g-host-result p {
+    color: #5f6368;
+    font-size: 13px;
+  }
+
+  /* The fake map of the Geogrid result. */
+  .g-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-map-land);
+  }
+
+  .g-map__block {
+    fill: var(--color-map-block);
+  }
+
+  .g-map__park {
+    fill: var(--color-map-park);
+  }
+
+  .g-map__water {
+    fill: var(--color-map-water);
+  }
+
+  .g-map__road {
+    fill: none;
+    stroke: var(--color-map-road);
+    stroke-linecap: round;
+  }
+
+  .g-map__label {
+    fill: var(--color-map-label);
+    font-family: var(--font-ui);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+@media print {
+  .g-print-note {
+    display: none;
+  }
+}

@@ -1,0 +1,185 @@
+/*
+ * Page roots, the backdrop the glass sits on, the blurred glass itself and the few
+ * helpers every component shares. Nothing here touches an element that does not carry
+ * a `ui-` class, so the screens that were not migrated keep rendering as before.
+ */
+
+/* A themed page paints the canvas before React mounts (no white flash in dark mode). */
+:root[data-theme] {
+  background-color: var(--color-canvas);
+}
+
+@layer components {
+  /*
+   * Roots: `ui-app` is the side panel, `ui-page` a wide page (options).
+   * The backdrop is a fixed layer of three soft radial gradients (no image): it stays
+   * put while the content scrolls, so it is painted once. Sizes are relative to the
+   * viewport, which keeps the glow proportionate in a 360 px panel.
+   */
+  .ui-app,
+  .ui-page {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--app-min-height, 100dvh);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  .ui-app::before,
+  .ui-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 44% at 0% 0%, var(--aurora-1), transparent 72%),
+      radial-gradient(ellipse 95% 40% at 100% 24%, var(--aurora-2), transparent 72%),
+      radial-gradient(ellipse 110% 42% at 68% 100%, var(--aurora-3), transparent 72%),
+      var(--color-canvas);
+  }
+
+  .ui-app ::selection,
+  .ui-page ::selection {
+    background: var(--color-focus-ring);
+  }
+
+  /*
+   * Blurred glass. Only for layers that float over scrolling content: the header and
+   * the dialog backdrop. Never on something that repeats in a list.
+   * Order matters: opaque first, translucent + blur only where the browser can blur.
+   */
+  .ui-glass {
+    background-color: var(--glass-tint-solid);
+    background-image: linear-gradient(180deg, var(--glass-sheen), transparent 60%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      var(--shadow-floating),
+      var(--glass-specular),
+      0 0 0 1px var(--glass-edge);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ui-glass {
+      background-color: var(--glass-tint);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ui-glass {
+      background-color: var(--glass-tint-solid);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .ui-glass {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* One focus style for every interactive part of the kit. */
+  :where(
+    .ui-btn,
+    .ui-icon-btn,
+    .ui-tab,
+    .ui-link,
+    .ui-list__action,
+    .ui-check__box,
+    .ui-switch__input,
+    .ui-table-wrap,
+    .ui-app__panel
+  ):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Text helpers. */
+  .ui-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  .ui-mono {
+    font-family: var(--font-code);
+    font-size: var(--text-label);
+  }
+
+  .ui-eyebrow {
+    color: var(--color-ink-3);
+    font-size: var(--text-caption);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: 0.06em;
+    line-height: var(--text-caption--line-height);
+    text-transform: uppercase;
+  }
+
+  .ui-link {
+    border-radius: var(--radius-tiny);
+    color: var(--color-action-text);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 2px;
+  }
+
+  .ui-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .ui-divider {
+    height: 1px;
+    border: 0;
+    background: var(--color-line);
+  }
+
+  /* Spinner: rotates; with reduced motion it only breathes. */
+  .ui-spinner {
+    display: inline-block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ui-spin 0.7s linear infinite;
+  }
+
+  .ui-spinner[data-size='lg'] {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-spinner {
+      animation: ui-breathe 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ui-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes ui-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

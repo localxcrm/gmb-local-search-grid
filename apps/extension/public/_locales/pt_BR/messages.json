@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "GMB Local Search Grid",
+    "description": "Name of the extension. A product name: never translated."
+  },
+  "extDescription": {
+    "message": "Ferramentas de SEO local no seu navegador. Sem afiliação, endosso ou patrocínio do Google LLC.",
+    "description": "Store and chrome://extensions description. At most 132 characters."
+  }
+}

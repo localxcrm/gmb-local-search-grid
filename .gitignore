@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.output/
+.output-e2e/
+playwright-report/
+test-results/
+.wxt/
+.turbo/
+*.zip
+coverage/
+.design-shots/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

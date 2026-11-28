@@ -1,0 +1,565 @@
+/*
+ * Print base for the PDF report (Chrome's "Save as PDF"): no glass, black on white,
+ * type and tables on the same scale as the screen tokens.
+ *
+ * Two parts:
+ * 1. `ui-report*`: the classes of a report document. They look like the printed page
+ *    on screen too, so what the user previews is what gets saved.
+ * 2. `@media print`: flattens the kit (tokens go to paper values, blur and shadows
+ *    off, controls hidden), for any page built with src/components/ui that is printed.
+ *
+ * Imported by the report page (src/entrypoints/report/main.tsx), after the kit CSS.
+ * Part 1 sits in the `components` layer like the rest of the kit, so a Tailwind
+ * utility on an element of the report still wins over these defaults.
+ * Mark what must not go to paper with `data-print="hide"` (or `screen-only`), and
+ * what exists only on paper with `data-print="only"`.
+ *
+ * The paper size and the page margins of a report come from the `@page` rule the
+ * document writes itself (Letter or A4); the one below is the fallback for any other
+ * kit page that gets printed. Everything essential is text, a border or an SVG shape:
+ * nothing depends on a CSS background, which Chrome leaves out of a print unless
+ * "Background graphics" is ticked, and nothing depends on colour alone.
+ */
+
+/* ---------- 1. Report document ---------- */
+
+@layer components {
+  .ui-report {
+    --report-ink: #000000;
+    --report-ink-2: #2b2b2b;
+    --report-rule: #9a9a9a;
+    --report-rule-strong: #000000;
+    --report-shade: #f1f1f1;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 12mm;
+    background: #ffffff;
+    color: var(--report-ink);
+    color-scheme: light;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  /* The sheet as wide as the paper it will be printed on. */
+  .ui-report[data-sheet='letter'] {
+    max-width: 8.5in;
+  }
+
+  .ui-report__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12pt;
+    margin-bottom: 12pt;
+    padding-bottom: 8pt;
+    border-bottom: 1.5pt solid var(--report-rule-strong);
+    break-inside: avoid;
+  }
+
+  .ui-report__header > :first-child {
+    min-width: 0;
+  }
+
+  .ui-report__header p {
+    margin: 0;
+  }
+
+  /* Who prepared the report (optional), above the business. */
+  .ui-report__byline {
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  .ui-report__contact {
+    color: var(--report-ink-2);
+    font-size: 8.5pt;
+  }
+
+  .ui-report__title {
+    margin: 0;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.ui-report__byline, .ui-report__contact) + .ui-report__title {
+    margin-top: 8pt;
+  }
+
+  .ui-report__subtitle {
+    margin: 2pt 0 0;
+    color: var(--report-ink-2);
+    font-size: 10pt;
+  }
+
+  .ui-report__meta {
+    flex: none;
+    color: var(--report-ink-2);
+    font-size: 8.5pt;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    text-align: right;
+  }
+
+  /* The kind of report ("Basic Audit"), first line of the meta block. */
+  .ui-report__kind {
+    color: var(--report-ink);
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  .ui-report h2 {
+    margin: 13pt 0 5pt;
+    font-size: 12.5pt;
+    font-weight: 700;
+    line-height: 1.25;
+    break-after: avoid;
+  }
+
+  .ui-report h3 {
+    margin: 10pt 0 4pt;
+    font-size: 10pt;
+    font-weight: 700;
+    break-after: avoid;
+  }
+
+  .ui-report p {
+    margin: 0 0 6pt;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .ui-report a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .ui-report ul,
+  .ui-report ol {
+    margin: 0 0 6pt;
+  }
+
+  /* Kept on one page when it fits; `report-flow` (long tables, lists) may run on. */
+  .ui-report .report-section {
+    break-inside: avoid;
+  }
+
+  /* Small print under a table or a number: how to read it, where it came from. */
+  .ui-report__small {
+    color: var(--report-ink-2);
+    font-size: 8.5pt;
+  }
+
+  .ui-report table + .ui-report__small {
+    margin-top: -6pt;
+  }
+
+  /* A value that is missing ("Not found"): said in words, set apart by the slant. */
+  .ui-report__missing {
+    color: var(--report-ink-2);
+    font-style: italic;
+  }
+
+  /* A remark with a rule on its left (how a number was read, an owner's answer). */
+  .ui-report__note {
+    margin: 6pt 0;
+    padding-left: 6pt;
+    border-left: 1.5pt solid var(--report-rule);
+    color: var(--report-ink-2);
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  /* The address of a link, printed next to it so the paper copy keeps it. */
+  .ui-report__url {
+    display: block;
+    color: var(--report-ink-2);
+    font-size: 8pt;
+    word-break: break-all;
+  }
+
+  /* One entry of a long list (a review, an update). */
+  .ui-report__entry {
+    padding-bottom: 6pt;
+    border-bottom: 0.5pt solid var(--report-rule);
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+
+  .ui-report__entry + .ui-report__entry {
+    margin-top: 6pt;
+  }
+
+  .ui-report__entry:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .ui-report__entry p {
+    margin: 0;
+  }
+
+  .ui-report__entry .ui-report__note {
+    margin: 3pt 0 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Key numbers in a row of boxes. */
+  .ui-report__kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr));
+    gap: 6pt;
+    margin: 0 0 10pt;
+    break-inside: avoid;
+  }
+
+  .ui-report__kpis[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ui-report__kpis[data-columns='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ui-report__kpis[data-columns='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .ui-report__kpi {
+    padding: 6pt 8pt;
+    border: 0.75pt solid var(--report-rule-strong);
+    border-radius: 3pt;
+  }
+
+  .ui-report__kpi-label {
+    color: var(--report-ink-2);
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .ui-report__kpi-value {
+    font-size: 16pt;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .ui-report table {
+    width: 100%;
+    margin: 0 0 10pt;
+    border-collapse: collapse;
+    font-size: 9pt;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+
+  .ui-report caption {
+    padding-bottom: 3pt;
+    color: var(--report-ink-2);
+    font-size: 8.5pt;
+    text-align: left;
+  }
+
+  .ui-report thead {
+    display: table-header-group;
+  }
+
+  .ui-report th,
+  .ui-report td {
+    padding: 2.5pt 6pt;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ui-report thead th {
+    border-bottom: 1pt solid var(--report-rule-strong);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ui-report tbody th {
+    font-weight: 700;
+  }
+
+  .ui-report tbody tr > * {
+    border-bottom: 0.5pt solid var(--report-rule);
+  }
+
+  .ui-report tbody tr:nth-child(even) > * {
+    background: var(--report-shade);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ui-report tr {
+    break-inside: avoid;
+  }
+
+  .ui-report [data-numeric],
+  .ui-report [data-align='end'] {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .ui-report__figure {
+    margin: 0 0 10pt;
+    break-inside: avoid;
+  }
+
+  /* A map is square: capped so that it, the numbers above and a table below fit one A4 page. */
+  .ui-report__figure {
+    max-width: var(--report-figure-width, 120mm);
+    margin-inline: auto;
+  }
+
+  .ui-report__figure > svg,
+  .ui-report__figure > img,
+  .ui-report__frame {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0.75pt solid var(--report-rule);
+  }
+
+  /* A picture with a layer drawn over it (the base map under the pins). */
+  .ui-report__frame {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ui-report__figure figcaption {
+    margin-top: 3pt;
+    color: var(--report-ink-2);
+    font-size: 8.5pt;
+  }
+
+  /* Credit of the map data, right under the picture. */
+  .ui-report__credit {
+    margin: 1pt 0 0;
+    color: var(--report-ink-2);
+    font-size: 7.5pt;
+  }
+
+  .ui-report__footer {
+    margin-top: 10pt;
+    padding-top: 5pt;
+    border-top: 0.5pt solid var(--report-rule);
+    color: var(--report-ink-2);
+    font-size: 8pt;
+  }
+
+  .ui-report__footer p {
+    margin: 0;
+  }
+
+  /* Colours that carry data must survive "economy" printing: rank pins and bars. */
+  .ui-report .ui-pin,
+  .ui-report .ui-progress__bar,
+  .ui-report .ui-pill[data-primary] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* On screen only: the sheet floats on the desk so the page edges are visible. */
+  @media screen {
+    .ui-report {
+      margin-block: 16px 32px;
+      box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.12),
+        0 12px 32px -12px rgb(0 0 0 / 0.3);
+    }
+
+    [data-print='only'] {
+      display: none !important;
+    }
+  }
+}
+
+/* ---------- 2. Any kit page, when printed ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+  }
+
+  /* Paper values for the tokens: every component follows without its own rule. */
+  :root,
+  [data-theme] {
+    color-scheme: light;
+
+    --color-canvas: #ffffff;
+    --aurora-1: transparent;
+    --aurora-2: transparent;
+    --aurora-3: transparent;
+    --color-ink: #000000;
+    --color-ink-2: #2b2b2b;
+    --color-ink-3: #444444;
+    --color-action-text: #000000;
+    --color-action-soft: transparent;
+    --color-surface: #ffffff;
+    --color-surface-solid: #ffffff;
+    --color-surface-border: #9a9a9a;
+    --color-well: #f1f1f1;
+    --color-track: #f1f1f1;
+    --color-thumb: #ffffff;
+    --color-control: #ffffff;
+    --color-field: #ffffff;
+    --color-field-border: #555555;
+    --color-line: #bdbdbd;
+    --color-line-strong: #6b6b6b;
+    --color-zebra: #f4f4f4;
+    --color-hover: transparent;
+    --color-ok: #14532d;
+    --color-ok-bg: transparent;
+    --color-ok-border: #14532d;
+    --color-warn: #6b3a06;
+    --color-warn-bg: transparent;
+    --color-warn-border: #6b3a06;
+    --color-error: #7f1d1d;
+    --color-error-bg: transparent;
+    --color-error-border: #7f1d1d;
+    --color-info: #0b4a5c;
+    --color-info-bg: transparent;
+    --color-info-border: #0b4a5c;
+    --color-pin-ring: #ffffff;
+    --glass-tint: #ffffff;
+    --glass-tint-solid: #ffffff;
+    --glass-border: #9a9a9a;
+    --glass-edge: transparent;
+    --glass-sheen: transparent;
+    --glass-specular: 0 0 0 0 transparent;
+    --shadow-raised: 0 0 0 0 transparent;
+    --shadow-floating: 0 0 0 0 transparent;
+    --shadow-overlay: 0 0 0 0 transparent;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .ui-report,
+  .ui-report[data-sheet] {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .ui-app,
+  .ui-page {
+    display: block;
+    min-height: 0;
+    font-size: 10pt;
+  }
+
+  .ui-app::before,
+  .ui-page::before {
+    display: none;
+  }
+
+  .ui-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+  }
+
+  /* The header stops floating; what only makes sense on screen goes away. */
+  .ui-app__bar,
+  .ui-page__bar {
+    position: static;
+    width: auto;
+    margin: 0 0 10pt;
+    padding: 0 0 6pt;
+    border: 0;
+    border-bottom: 1pt solid #000000;
+    border-radius: 0;
+  }
+
+  .ui-page__main {
+    width: auto;
+    padding: 0;
+  }
+
+  .ui-app__main {
+    padding: 0;
+  }
+
+  [data-print='hide'],
+  .screen-only,
+  .ui-tabs,
+  .ui-app__status,
+  .ui-btn,
+  .ui-icon-btn,
+  .ui-spinner,
+  .ui-skeleton,
+  .ui-dialog {
+    display: none !important;
+  }
+
+  /* Keep blocks whole and a heading with what it introduces. */
+  .ui-card,
+  .ui-stat,
+  .ui-notice,
+  .ui-cost,
+  .ui-list__item,
+  .ui-copyfield,
+  .ui-table tr {
+    break-inside: avoid;
+  }
+
+  .ui-section__head {
+    break-after: avoid;
+  }
+
+  /* Tables print whole, with the header repeated on every page. */
+  .ui-table-wrap {
+    max-height: none !important;
+    overflow: visible;
+  }
+
+  .ui-table thead {
+    display: table-header-group;
+  }
+
+  .ui-table thead th {
+    position: static;
+    border-bottom: 1pt solid #000000;
+  }
+
+  .ui-link,
+  .ui-app a,
+  .ui-page a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  /* Fills that carry data keep their colour; the rest prints as outlines. */
+  .ui-pin,
+  .ui-progress__bar,
+  .ui-pill[data-primary],
+  .ui-table tr[data-highlight] > th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

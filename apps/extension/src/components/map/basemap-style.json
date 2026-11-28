@@ -1,0 +1,92 @@
+{
+  "version": 8,
+  "name": "gbp-basemap-minimal",
+  "sources": {
+    "basemap": {
+      "type": "vector",
+      "url": "pmtiles://TILES_URL",
+      "attribution": "© OpenStreetMap contributors · Protomaps"
+    }
+  },
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "#eef0f2" } },
+    {
+      "id": "earth",
+      "type": "fill",
+      "source": "basemap",
+      "source-layer": "earth",
+      "paint": { "fill-color": "#f5f5f3" }
+    },
+    {
+      "id": "landuse-green",
+      "type": "fill",
+      "source": "basemap",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        ["get", "kind"],
+        [
+          "literal",
+          ["park", "forest", "wood", "nature_reserve", "golf_course", "grass", "cemetery"]
+        ]
+      ],
+      "paint": { "fill-color": "#e3eedd" }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "basemap",
+      "source-layer": "water",
+      "paint": { "fill-color": "#c9dcec" }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "basemap",
+      "source-layer": "buildings",
+      "minzoom": 14,
+      "paint": { "fill-color": "#e6e4e0" }
+    },
+    {
+      "id": "roads-minor",
+      "type": "line",
+      "source": "basemap",
+      "source-layer": "roads",
+      "minzoom": 12,
+      "filter": ["in", ["get", "kind"], ["literal", ["minor_road", "other"]]],
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 18, 8]
+      }
+    },
+    {
+      "id": "roads-major",
+      "type": "line",
+      "source": "basemap",
+      "source-layer": "roads",
+      "filter": ["==", ["get", "kind"], "major_road"],
+      "paint": {
+        "line-color": "#fdf3d8",
+        "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 8, 0.6, 18, 12]
+      }
+    },
+    {
+      "id": "roads-highway",
+      "type": "line",
+      "source": "basemap",
+      "source-layer": "roads",
+      "filter": ["==", ["get", "kind"], "highway"],
+      "paint": {
+        "line-color": "#f6d79a",
+        "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 5, 0.8, 18, 16]
+      }
+    },
+    {
+      "id": "boundaries",
+      "type": "line",
+      "source": "basemap",
+      "source-layer": "boundaries",
+      "paint": { "line-color": "#b9b4c4", "line-width": 0.8, "line-dasharray": [3, 2] }
+    }
+  ]
+}

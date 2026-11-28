@@ -1,0 +1,17 @@
+# gitleaks configuration (used by CI through gitleaks/gitleaks-action).
+# Default rules, plus an allowlist for synthetic test data only: unit tests and
+# fixtures hold fake keys (e.g. fake sk-ant- keys) on
+# purpose, to prove that redaction and scanning work. Never allowlist src/.
+title = "gmb-local-search-grid"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures and lockfile hashes"
+paths = [
+  '''(^|/)[^/]+\.test\.(ts|tsx|js|mjs)$''',
+  '''^apps/extension/src/test/''',
+  '''^packages/maps-parser/fixtures/''',
+  '''(^|/)pnpm-lock\.yaml$''',
+]

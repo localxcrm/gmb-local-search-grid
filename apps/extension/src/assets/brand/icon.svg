@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    Extension mark: a rank grid on dark glass. Nine points, the heat rising to the
+    centre, where the tracked position is ringed. Original drawing.
+    Source of public/icon/48.png and 128.png (scripts/generate-icons.mjs) and of
+    src/components/ui/Logo.tsx: keep the three in sync.
+  -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3531"/>
+      <stop offset="1" stop-color="#0a0e0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="32" cy="32" r="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcfce7"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <path d="M15 0h34a15 15 0 0 1 15 15v7C46 16 18 16 0 22v-7A15 15 0 0 1 15 0z" fill="url(#sheen)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g fill="#16a34a" fill-opacity="0.7">
+    <circle cx="15.5" cy="15.5" r="4.4"/>
+    <circle cx="48.5" cy="15.5" r="4.4"/>
+    <circle cx="15.5" cy="48.5" r="4.4"/>
+    <circle cx="48.5" cy="48.5" r="4.4"/>
+  </g>
+  <g fill="#22c55e">
+    <circle cx="32" cy="14.5" r="5"/>
+    <circle cx="14.5" cy="32" r="5"/>
+    <circle cx="49.5" cy="32" r="5"/>
+    <circle cx="32" cy="49.5" r="5"/>
+  </g>
+  <circle cx="32" cy="32" r="10" fill="none" stroke="#4ade80" stroke-width="3"/>
+  <circle cx="32" cy="32" r="4.6" fill="url(#core)"/>
+</svg>

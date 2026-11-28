@@ -1,0 +1,11 @@
+node_modules
+dist
+.output
+.output-e2e
+playwright-report
+test-results
+.wxt
+.turbo
+coverage
+.design-shots
+pnpm-lock.yaml

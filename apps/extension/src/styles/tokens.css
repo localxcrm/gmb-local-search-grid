@@ -1,0 +1,378 @@
+/*
+ * Design tokens of the extension pages (side panel, options, report).
+ * Reference: docs/DESIGN_EXTENSION.md.
+ *
+ * How theming works
+ * - Every themed colour is written once, as `light-dark(<light>, <dark>)`.
+ * - `color-scheme` picks the side. A page without `data-theme` is light only,
+ *   which is what the screens that were not migrated yet expect.
+ *   `<html data-theme="auto">` follows the system; `data-theme="light"` and
+ *   `data-theme="dark"` force a side, on the page or on any subtree.
+ * - The themed tokens are declared on `:root` AND on `[data-theme]`: the build
+ *   rewrites `light-dark()` into custom-property toggles that are resolved where
+ *   they are declared, so a forced subtree has to declare them again.
+ *
+ * Colours are plain hex or `rgb(r g b / a)` on purpose: src/styles/contrast.test.ts
+ * reads this file and checks the worst cases of text over glass.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Action green and its scale. 600 is the brand colour. */
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+  --color-brand-950: #052e16;
+
+  /* Graphite: neutral greys with a trace of green so they sit well next to the brand. */
+  --color-graphite-0: #ffffff;
+  --color-graphite-50: #f5f7f6;
+  --color-graphite-100: #eaeeec;
+  --color-graphite-200: #d7dedb;
+  --color-graphite-300: #b9c3bf;
+  --color-graphite-400: #8f9c97;
+  --color-graphite-500: #6a7772;
+  --color-graphite-600: #4f5b57;
+  --color-graphite-700: #3a4541;
+  --color-graphite-800: #252e2b;
+  --color-graphite-900: #161d1b;
+  --color-graphite-950: #0a0e0d;
+
+  /*
+   * Heat map bands of a rank (same in both themes: they are data, not chrome).
+   * Each fill has its own text colour, all at 4.5:1 or more.
+   */
+  --color-heat-top3: #15803d;
+  --color-on-heat-top3: #ffffff;
+  --color-heat-top10: #facc15;
+  --color-on-heat-top10: #3a2a00;
+  --color-heat-top20: #f97316;
+  --color-on-heat-top20: #3b1202;
+  --color-heat-out: #dc2626;
+  --color-on-heat-out: #ffffff;
+  --color-heat-none: #b9c3bf;
+  --color-on-heat-none: #161d1b;
+
+  /* Radii. Surfaces go from 12 to 24 px; `inner` and `tiny` are for parts inside a control. */
+  --radius-tiny: 6px;
+  --radius-inner: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* Glass. */
+  --glass-blur: 20px;
+  --glass-saturate: 180%;
+  --glass-backdrop-blur: 6px;
+
+  /* Spacing (4 px grid). The comfortable density is for wide pages. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-gutter: 12px;
+  --space-stack: 12px;
+  --space-card: 12px;
+  --size-control-sm: 28px;
+  --size-control-md: 34px;
+  --size-control-lg: 40px;
+
+  /* Type: system stack, sizes tuned for a 360 px panel. */
+  --font-ui:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --text-caption: 11px;
+  --text-caption--line-height: 1.35;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-body: 13px;
+  --text-body--line-height: 1.5;
+  --text-title: 15px;
+  --text-title--line-height: 1.3;
+  --text-heading: 18px;
+  --text-heading--line-height: 1.25;
+  --text-metric: 22px;
+  --text-metric--line-height: 1.1;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --font-weight-heavy: 700;
+
+  /* Motion. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+[data-theme='auto'] {
+  color-scheme: light dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root,
+[data-theme] {
+  /* Page. */
+  --color-canvas: light-dark(#eef2f0, #0a0e0d);
+  --aurora-1: light-dark(rgb(134 239 172 / 0.5), rgb(22 163 74 / 0.2));
+  --aurora-2: light-dark(rgb(125 211 252 / 0.38), rgb(13 148 136 / 0.16));
+  --aurora-3: light-dark(rgb(253 230 138 / 0.34), rgb(101 163 13 / 0.08));
+
+  /* Text. */
+  --color-ink: light-dark(#101614, #f1f5f3);
+  --color-ink-2: light-dark(#3a4541, #bcc6c2);
+  --color-ink-3: light-dark(#56625d, #a1ada8);
+  --color-ink-disabled: light-dark(#8f9c97, #5d6964);
+
+  /*
+   * Action. `action` is the brand accent for marks that are not text (selected tab icon,
+   * glow, logo). `action-fill` is the fill of what must reach 3:1 or carry text: primary
+   * button, checked toggles, progress. White on #16a34a is 3.30:1, so the light fill is 700.
+   */
+  --color-action: light-dark(#16a34a, #22c55e);
+  --color-action-fill: light-dark(#15803d, #22c55e);
+  --color-action-fill-hover: light-dark(#166534, #4ade80);
+  --color-on-action: light-dark(#ffffff, #04210f);
+  --color-action-text: light-dark(#166534, #4ade80);
+  --color-action-soft: light-dark(rgb(22 163 74 / 0.12), rgb(74 222 128 / 0.14));
+  --color-action-glow: light-dark(rgb(22 163 74 / 0.45), rgb(34 197 94 / 0.4));
+  --color-focus: light-dark(#15803d, #4ade80);
+  --color-focus-ring: light-dark(rgb(22 163 74 / 0.28), rgb(74 222 128 / 0.32));
+
+  /*
+   * Surfaces. `surface` is the frosted card (no blur): white frost on the light page,
+   * smoked glass on the dark one, so text never loses contrast to the aurora behind it.
+   * `surface-solid` is its opaque twin.
+   */
+  --color-surface: light-dark(rgb(255 255 255 / 0.66), rgb(13 18 16 / 0.58));
+  --color-surface-solid: light-dark(#ffffff, #151b19);
+  --color-surface-border: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.1));
+  --color-well: light-dark(rgb(16 24 20 / 0.055), rgb(255 255 255 / 0.07));
+  --color-track: light-dark(rgb(16 24 20 / 0.055), rgb(0 0 0 / 0.3));
+  --color-thumb: light-dark(rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.14));
+  --color-control: light-dark(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.08));
+  --color-control-hover: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.13));
+  --color-field: light-dark(rgb(255 255 255 / 0.82), rgb(0 0 0 / 0.26));
+  --color-field-border: light-dark(#7f8b86, #7b8782);
+  --color-line: light-dark(rgb(16 24 20 / 0.1), rgb(255 255 255 / 0.1));
+  --color-line-strong: light-dark(rgb(16 24 20 / 0.2), rgb(255 255 255 / 0.2));
+  --color-zebra: light-dark(rgb(16 24 20 / 0.028), rgb(255 255 255 / 0.03));
+  --color-hover: light-dark(rgb(16 24 20 / 0.05), rgb(255 255 255 / 0.07));
+  --color-scrim: light-dark(rgb(10 14 13 / 0.32), rgb(0 0 0 / 0.55));
+
+  /* States: text on a surface, soft background, border. */
+  --color-ok: light-dark(#166534, #86efac);
+  --color-ok-bg: light-dark(rgb(22 163 74 / 0.12), rgb(74 222 128 / 0.13));
+  --color-ok-border: light-dark(rgb(22 163 74 / 0.4), rgb(74 222 128 / 0.35));
+  --color-warn: light-dark(#8a4b0b, #fcd34d);
+  --color-warn-bg: light-dark(rgb(245 158 11 / 0.15), rgb(251 191 36 / 0.13));
+  --color-warn-border: light-dark(rgb(217 119 6 / 0.45), rgb(251 191 36 / 0.35));
+  --color-error: light-dark(#b91c1c, #fca5a5);
+  --color-error-bg: light-dark(rgb(220 38 38 / 0.1), rgb(248 113 113 / 0.14));
+  --color-error-border: light-dark(rgb(220 38 38 / 0.4), rgb(248 113 113 / 0.38));
+  --color-info: light-dark(#0e6680, #7dd3e8);
+  --color-info-bg: light-dark(rgb(8 145 178 / 0.1), rgb(103 232 249 / 0.12));
+  --color-info-border: light-dark(rgb(8 145 178 / 0.4), rgb(103 232 249 / 0.32));
+  --color-danger-fill: light-dark(#b91c1c, #f87171);
+  --color-danger-fill-hover: light-dark(#991b1b, #fca5a5);
+  --color-on-danger: light-dark(#ffffff, #450a0a);
+  --color-star: light-dark(#b45309, #fbbf24);
+  --color-pin-ring: light-dark(#ffffff, #0a0e0d);
+
+  /* The SVG map behind the rank pins (the fallback map and its legend). */
+  --color-map-land: light-dark(#e9efec, #131a18);
+  --color-map-block: light-dark(#dde6e1, #19221f);
+  --color-map-park: light-dark(#cfe8d6, #17301f);
+  --color-map-water: light-dark(#cfe3ee, #14262e);
+  --color-map-road: light-dark(#ffffff, #27322e);
+  --color-map-label: light-dark(#56625d, #96a39e);
+
+  /*
+   * Glass of the layers that do blur what scrolls under them (header, dialog).
+   * `tint` is the ink layer: its opacity is what keeps text at AA over ANY backdrop,
+   * black to white (see contrast.test.ts). `tint-solid` replaces it when there is
+   * no blur: no backdrop-filter support, reduced transparency, more contrast.
+   */
+  --glass-tint: light-dark(rgb(255 255 255 / 0.76), rgb(17 23 21 / 0.8));
+  --glass-tint-solid: light-dark(#f7f9f8, #121816);
+  --glass-border: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12));
+  --glass-edge: light-dark(rgb(16 24 20 / 0.08), rgb(0 0 0 / 0.55));
+  --glass-specular: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.13));
+  --glass-sheen: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.05));
+
+  /* Shadows: a tight contact layer plus a soft ambient one. */
+  --shadow-raised:
+    0 1px 1px light-dark(rgb(16 24 20 / 0.04), rgb(0 0 0 / 0.3)),
+    0 6px 16px -6px light-dark(rgb(16 24 20 / 0.12), rgb(0 0 0 / 0.5));
+  --shadow-floating:
+    0 2px 4px light-dark(rgb(16 24 20 / 0.05), rgb(0 0 0 / 0.35)),
+    0 14px 32px -10px light-dark(rgb(16 24 20 / 0.2), rgb(0 0 0 / 0.6));
+  --shadow-overlay:
+    0 4px 10px light-dark(rgb(16 24 20 / 0.08), rgb(0 0 0 / 0.4)),
+    0 28px 64px -16px light-dark(rgb(16 24 20 / 0.32), rgb(0 0 0 / 0.7));
+}
+
+/* Wide pages (options, report on screen): more air, same components. */
+[data-density='comfortable'] {
+  --space-gutter: 24px;
+  --space-stack: 16px;
+  --space-card: 16px;
+}
+
+/* No blur and no see-through surfaces when the user asks for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme] {
+    --glass-tint: var(--glass-tint-solid);
+    --color-surface: var(--color-surface-solid);
+    --glass-sheen: transparent;
+  }
+}
+
+/* More contrast: opaque surfaces, real borders, secondary text as strong as primary. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --glass-tint: var(--glass-tint-solid);
+    --color-surface: var(--color-surface-solid);
+    --glass-sheen: transparent;
+    --color-ink-2: var(--color-ink);
+    --color-ink-3: light-dark(#252e2b, #d7dedb);
+    --color-line: light-dark(#4f5b57, #b9c3bf);
+    --color-line-strong: light-dark(#161d1b, #f5f7f6);
+    --color-surface-border: light-dark(#4f5b57, #b9c3bf);
+    --glass-border: light-dark(#4f5b57, #b9c3bf);
+    --color-field-border: light-dark(#161d1b, #f5f7f6);
+    --aurora-1: transparent;
+    --aurora-2: transparent;
+    --aurora-3: transparent;
+  }
+}
+
+/* Motion off: state changes become instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
+
+/*
+ * Tailwind names for the tokens above (`bg-surface`, `text-ink-2`, `rounded-card`,
+ * `shadow-raised`, `text-body`...). `reference` keeps Tailwind from declaring the
+ * variables a second time; `inline` makes each utility point at the token itself.
+ * None of these names exists in Tailwind's default theme, so the utilities used by
+ * the screens that were not migrated keep their exact meaning.
+ */
+@theme inline reference {
+  --color-canvas: var(--color-canvas);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-ink-disabled: var(--color-ink-disabled);
+  --color-action: var(--color-action);
+  --color-action-fill: var(--color-action-fill);
+  --color-action-text: var(--color-action-text);
+  --color-action-soft: var(--color-action-soft);
+  --color-on-action: var(--color-on-action);
+  --color-focus: var(--color-focus);
+  --color-surface: var(--color-surface);
+  --color-surface-solid: var(--color-surface-solid);
+  --color-surface-border: var(--color-surface-border);
+  --color-well: var(--color-well);
+  --color-track: var(--color-track);
+  --color-control: var(--color-control);
+  --color-field: var(--color-field);
+  --color-field-border: var(--color-field-border);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-hover: var(--color-hover);
+  --color-ok: var(--color-ok);
+  --color-ok-bg: var(--color-ok-bg);
+  --color-ok-border: var(--color-ok-border);
+  --color-warn: var(--color-warn);
+  --color-warn-bg: var(--color-warn-bg);
+  --color-warn-border: var(--color-warn-border);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+  --color-error-border: var(--color-error-border);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+  --color-info-border: var(--color-info-border);
+  --color-star: var(--color-star);
+  --color-heat-top3: var(--color-heat-top3);
+  --color-heat-top10: var(--color-heat-top10);
+  --color-heat-top20: var(--color-heat-top20);
+  --color-heat-out: var(--color-heat-out);
+  --color-heat-none: var(--color-heat-none);
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+  --color-brand-950: var(--color-brand-950);
+  --color-graphite-0: var(--color-graphite-0);
+  --color-graphite-50: var(--color-graphite-50);
+  --color-graphite-100: var(--color-graphite-100);
+  --color-graphite-200: var(--color-graphite-200);
+  --color-graphite-300: var(--color-graphite-300);
+  --color-graphite-400: var(--color-graphite-400);
+  --color-graphite-500: var(--color-graphite-500);
+  --color-graphite-600: var(--color-graphite-600);
+  --color-graphite-700: var(--color-graphite-700);
+  --color-graphite-800: var(--color-graphite-800);
+  --color-graphite-900: var(--color-graphite-900);
+  --color-graphite-950: var(--color-graphite-950);
+
+  --radius-tiny: var(--radius-tiny);
+  --radius-inner: var(--radius-inner);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-panel: var(--radius-panel);
+  --radius-sheet: var(--radius-sheet);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-raised: var(--shadow-raised);
+  --shadow-floating: var(--shadow-floating);
+  --shadow-overlay: var(--shadow-overlay);
+
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--text-caption--line-height);
+  --text-label: var(--text-label);
+  --text-label--line-height: var(--text-label--line-height);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body--line-height);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--text-title--line-height);
+  --text-heading: var(--text-heading);
+  --text-heading--line-height: var(--text-heading--line-height);
+  --text-metric: var(--text-metric);
+  --text-metric--line-height: var(--text-metric--line-height);
+}

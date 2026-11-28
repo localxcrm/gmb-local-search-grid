@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in the extension does not work as expected.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Security problems go by e-mail, not here (see docs/SECURITY.md).
+        Never paste an API key, a DataForSEO password or a PIN in an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Google Maps and search for "..."
+        2. Open the side panel, tab "..."
+        3. Click "..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on chrome://extensions.
+      placeholder: 0.0.1
+    validations:
+      required: true
+  - type: input
+    id: chrome
+    attributes:
+      label: Chrome version and OS
+      placeholder: Chrome 142 on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Google Maps language
+      description: The parser depends on the page; the language of Google Maps helps reproduce it.
+      options:
+        - English
+        - Portuguese
+        - Spanish
+        - Other
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, console errors, anything else
+      description: Errors from the side panel or service worker console (chrome://extensions > Inspect views) help a lot. Remove any personal data first.
