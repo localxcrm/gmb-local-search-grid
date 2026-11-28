@@ -215,7 +215,18 @@
 /* ── Compare ─────────────────────────────────────────────────────────────── */
 .compare-wrap {
   margin-top: var(--s-5);
-  overflow-x: auto;
+  max-height: 80vh;
+  overflow: auto;
+}
+/* Vendor names stay on screen while the rows scroll, so every status reads against its column. */
+.compare thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+.compare thead th.us {
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
 }
 .compare {
   min-width: 860px;
@@ -230,13 +241,13 @@
   vertical-align: top;
   font-weight: 650;
   color: var(--text);
-  background: var(--glass-fill-thick);
+  background: var(--surface);
 }
 .compare thead th:first-child {
   position: sticky;
   left: 0;
-  z-index: 1;
-  background: var(--glass-fill-thick);
+  z-index: 3;
+  background: var(--surface);
 }
 @media (max-width: 760px) {
   .compare th[scope='row'] {
