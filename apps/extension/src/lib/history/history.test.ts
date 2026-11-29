@@ -94,6 +94,31 @@ describe('history export / import', () => {
     );
     expect(exportFileName(Date.UTC(2026, 10, 18), A)).toBe('gbp-scan-pizza-2026-11-18.json');
   });
+
+  it('accepts grids up to 21×21 and refuses larger ones', () => {
+    // 11 × 11 puts (0, 9) and (1, 0) on different cells, which a 9-wide index mixed up.
+    for (const size of [11, 15, 21]) {
+      const scan = makeScan(
+        `g${size}`,
+        1,
+        Array.from({ length: size * size }, (_, i) => (i % 30) + 1),
+      );
+      expect(ScanRecordSchema.safeParse(scan).success).toBe(true);
+      expect(parseImport(buildExport([scan], 1)).ok).toBe(true);
+    }
+    const big = makeScan(
+      'g23',
+      1,
+      Array.from({ length: 23 * 23 }, () => 1),
+    );
+    expect(ScanRecordSchema.safeParse(big).success).toBe(false);
+    const even = makeScan(
+      'g4',
+      1,
+      Array.from({ length: 16 }, () => 1),
+    );
+    expect(ScanRecordSchema.safeParse(even).success).toBe(false);
+  });
 });
 
 describe('scan comparison', () => {

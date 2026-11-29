@@ -13,8 +13,11 @@ import {
  * schema; anything else is refused as a whole.
  */
 
-/** 20 MB is far above 2000 scans of 9×9 points. */
-export const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
+/**
+ * A point takes about 300 bytes, so a 9×9 scan is about 25 KB and a 21×21 one about 135 KB.
+ * 100 MB holds the 2000 scans of an import even when many of them are 21×21.
+ */
+export const MAX_IMPORT_BYTES = 100 * 1024 * 1024;
 
 export function buildExport(scans: readonly ScanRecord[], now: number): HistoryExport {
   return {

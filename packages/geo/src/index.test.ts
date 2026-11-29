@@ -95,7 +95,7 @@ describe('offsetMeters', () => {
 
 describe('generateGrid', () => {
   const latitudes = [0, 41.7637, 60, -33.8688];
-  const sizes: GridSize[] = [3, 5, 7, 9];
+  const sizes: GridSize[] = [3, 5, 7, 9, 11, 15, 21];
   const spacings = [500, milesToMeters(1), 5000];
 
   for (const lat of latitudes) {
@@ -183,7 +183,7 @@ describe('generateGrid', () => {
 
   it('validates size, spacing and center', () => {
     const center = { lat: 41.7637, lng: -72.6851 };
-    for (const size of [1, 2, 4, 11, 3.5]) {
+    for (const size of [1, 2, 4, 10, 22, 23, 3.5]) {
       expect(() => generateGrid({ center, size: size as GridSize, spacingMeters: 100 })).toThrow(
         RangeError,
       );

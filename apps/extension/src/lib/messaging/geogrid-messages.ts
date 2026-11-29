@@ -4,6 +4,7 @@ import {
   DeviceSchema,
   GeogridModeSchema,
   GridSizeSchema,
+  MAX_GRID_INDEX,
   LanguageCodeSchema,
   MAX_DEPTH,
   ScanPlaceSchema,
@@ -53,8 +54,8 @@ export const JobPointSchema = z.object({
     .int()
     .min(0)
     .max(MAX_KEYWORDS - 1),
-  row: z.number().int().min(0).max(8),
-  col: z.number().int().min(0).max(8),
+  row: z.number().int().min(0).max(MAX_GRID_INDEX),
+  col: z.number().int().min(0).max(MAX_GRID_INDEX),
   lat: z.number(),
   lng: z.number(),
   status: JobPointStatusSchema,

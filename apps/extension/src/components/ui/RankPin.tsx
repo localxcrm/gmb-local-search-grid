@@ -75,6 +75,8 @@ export interface RankPinShapeProps extends Omit<SVGProps<SVGGElement>, 'rank'> {
   y?: number;
   /** Side in the parent SVG's units. */
   size?: number;
+  /** False draws the band shape alone, for pins too small to hold a readable number. */
+  showText?: boolean;
 }
 
 /**
@@ -88,6 +90,7 @@ export function RankPinShape({
   x = 12,
   y = 12,
   size = 24,
+  showText = true,
   ...rest
 }: RankPinShapeProps) {
   const band = rankBand(rank, status);
@@ -100,16 +103,18 @@ export function RankPinShape({
       {...rest}
     >
       <BandShape band={band} />
-      <text
-        className="ui-pin__text"
-        x="12"
-        y="12"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize={text.length > 2 ? 8.5 : text.length > 1 ? 10.5 : 12}
-      >
-        {text}
-      </text>
+      {showText ? (
+        <text
+          className="ui-pin__text"
+          x="12"
+          y="12"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize={text.length > 2 ? 8.5 : text.length > 1 ? 10.5 : 12}
+        >
+          {text}
+        </text>
+      ) : null}
     </g>
   );
 }
@@ -122,6 +127,8 @@ export interface RankPinProps extends Omit<SVGProps<SVGSVGElement>, 'rank'> {
   size?: number;
   /** Replaces the generated name ("Rank 4, top 10"). */
   label?: string;
+  /** False draws the band shape alone (see `RankPinShape`). */
+  showText?: boolean;
 }
 
 /** A rank as a pin: number, band colour and band shape. */
@@ -131,6 +138,7 @@ export function RankPin({
   depth = 20,
   size = 24,
   label,
+  showText = true,
   className,
   ...rest
 }: RankPinProps) {
@@ -146,7 +154,7 @@ export function RankPin({
       focusable="false"
       {...rest}
     >
-      <RankPinShape rank={rank} status={status} depth={depth} />
+      <RankPinShape rank={rank} status={status} depth={depth} showText={showText} />
     </svg>
   );
 }

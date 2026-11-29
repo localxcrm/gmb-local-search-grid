@@ -65,6 +65,30 @@ export function pinLabel(pin: Pick<MapPin, 'status' | 'rank'>, depth: number): s
   return pin.rank === null ? `${depth}+` : String(pin.rank);
 }
 
+/** Pins of the panel map: 28px when there is room, never under 12px. */
+export const PIN_MAX_SIZE = 28;
+export const PIN_MIN_SIZE = 12;
+/**
+ * Below this side the rank number would be under the 11px the design allows: the pin is
+ * drawn as its band shape and colour only, and the number is read on the point's card or
+ * after zooming in.
+ */
+export const PIN_LABEL_MIN_SIZE = 20;
+
+/** Points per side of a square grid of `count` pins (49 → 7). */
+export function gridSide(count: number): number {
+  return Math.max(1, Math.round(Math.sqrt(count)));
+}
+
+/**
+ * Side of a pin when neighbouring points are `spacingPx` apart on screen: a small gap is
+ * kept between pins, within `min` and `max`.
+ */
+export function pinSizeFor(spacingPx: number, max = PIN_MAX_SIZE, min = PIN_MIN_SIZE): number {
+  if (!Number.isFinite(spacingPx) || spacingPx <= 0) return max;
+  return Math.max(min, Math.min(max, Math.floor(spacingPx - 3)));
+}
+
 export function changeArrow(change: MapPin['change']): string {
   return change === 'up' ? '↑' : change === 'down' ? '↓' : '';
 }

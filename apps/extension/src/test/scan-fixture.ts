@@ -8,7 +8,7 @@ export function makeScan(
   ranks: Array<number | null | 'failed'>,
   over: Partial<ScanRecord> = {},
 ): ScanRecord {
-  const size = Math.sqrt(ranks.length) as 3 | 5;
+  const size = Math.sqrt(ranks.length) as ScanRecord['gridSize'];
   const points = ranks.map((r, i) => ({
     row: Math.floor(i / size),
     col: i % size,

@@ -1,7 +1,17 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
 import { RankPinShape, rankPinLabel } from '@/components/ui';
 import { t } from '@/lib/i18n';
-import { boundsOf, changeArrow, graticuleStep, pinStatus, pinTone, type MapPin } from './map-model';
+import {
+  PIN_LABEL_MIN_SIZE,
+  boundsOf,
+  changeArrow,
+  graticuleStep,
+  gridSide,
+  pinSizeFor,
+  pinStatus,
+  pinTone,
+  type MapPin,
+} from './map-model';
 
 /**
  * Map without tiles: neutral background, lat/lng grid lines and the pins.
@@ -63,7 +73,16 @@ export function FallbackMap({
     onMapClick(latAt(py), lngAt(px));
   }
 
-  const size = pins.length > 49 ? 22 : 26;
+  // Pins shrink with the gap between points (a 21×21 grid has them about 12 apart here);
+  // too small for a readable number, they keep their band shape and colour only.
+  const side = gridSide(pins.length);
+  let spacing = Infinity;
+  if (side > 1) {
+    const pb = boundsOf(pins, 0);
+    spacing = Math.max(x(pb.maxLng) - x(pb.minLng), y(pb.minLat) - y(pb.maxLat)) / (side - 1);
+  }
+  const size = pinSizeFor(spacing, pins.length > 49 ? 22 : 26, 8);
+  const showText = size >= PIN_LABEL_MIN_SIZE;
   const r = size / 2;
 
   return (
@@ -174,6 +193,7 @@ export function FallbackMap({
                 x={px}
                 y={py}
                 size={size}
+                showText={showText}
               />
               {arrow ? (
                 <text

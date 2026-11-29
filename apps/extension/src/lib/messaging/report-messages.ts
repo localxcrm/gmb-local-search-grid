@@ -5,12 +5,14 @@ import {
   PostItemSchema,
   ReviewItemSchema,
 } from '@gbp/shared';
+import { MAX_GRID_SIZE } from '@gbp/geo';
 import { z } from 'zod';
 import {
   CompetitorSchema,
   DeviceSchema,
   GeogridModeSchema,
   GridSizeSchema,
+  MAX_GRID_INDEX,
   LanguageCodeSchema,
   MAX_DEPTH,
   ScanPlaceSchema,
@@ -72,8 +74,8 @@ export type ReportBusiness = z.infer<typeof ReportBusinessSchema>;
 
 /** One point of a scan as printed (a running scan still has pending points). */
 export const ReportScanPointSchema = z.strictObject({
-  row: z.number().int().min(0).max(8),
-  col: z.number().int().min(0).max(8),
+  row: z.number().int().min(0).max(MAX_GRID_INDEX),
+  col: z.number().int().min(0).max(MAX_GRID_INDEX),
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   status: z.enum(['pending', 'posted', 'done', 'failed', 'cancelled']),
@@ -98,7 +100,10 @@ export const ReportScanSchema = z.strictObject({
   actualCost: z.number().min(0).optional(),
   /** False for a scan that was still running, or was stopped, when the report was made. */
   complete: z.boolean(),
-  points: z.array(ReportScanPointSchema).min(1).max(81),
+  points: z
+    .array(ReportScanPointSchema)
+    .min(1)
+    .max(MAX_GRID_SIZE * MAX_GRID_SIZE),
 });
 export type ReportScan = z.infer<typeof ReportScanSchema>;
 

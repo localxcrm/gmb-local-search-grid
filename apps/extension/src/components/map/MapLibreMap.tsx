@@ -4,7 +4,17 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RankPin, rankPinLabel } from '@/components/ui';
 import type { MapViewProps } from './FallbackMap';
-import { boundsOf, changeArrow, pinStatus, pinTone, type MapPin } from './map-model';
+import {
+  PIN_LABEL_MIN_SIZE,
+  PIN_MAX_SIZE,
+  boundsOf,
+  changeArrow,
+  gridSide,
+  pinSizeFor,
+  pinStatus,
+  pinTone,
+  type MapPin,
+} from './map-model';
 import { baseMapOptions, setUpMapLibre } from './maplibre-setup';
 import { BASE_MAP_PROVIDER } from './provider';
 
@@ -32,22 +42,19 @@ function usesDarkScheme(node: Element): boolean {
   return !schemes.includes('light') || matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-/** Side of a pin on the map, in px. */
-const PIN_SIZE = 28;
-
 /**
  * The button a pin stands on. MapLibre places it; its face (the kit's rank pin, with the
  * shape and colour of its band) is drawn into it by React, see `PinFace`.
  */
-function pinElement(pin: MapPin, depth: number, selected: boolean): HTMLElement {
+function pinElement(pin: MapPin, depth: number, selected: boolean, size: number): HTMLElement {
   const el = document.createElement('button');
   el.type = 'button';
   el.dataset.pin = pin.key;
   Object.assign(el.style, {
     display: 'grid',
     placeItems: 'center',
-    width: `${PIN_SIZE}px`,
-    height: `${PIN_SIZE}px`,
+    width: `${size}px`,
+    height: `${size}px`,
     padding: '0',
     border: '0',
     borderRadius: '50%',
@@ -78,7 +85,7 @@ function markSelected(el: HTMLElement, selected: boolean): void {
 }
 
 /** What is drawn inside a pin's button: the rank pin and, in a comparison, its arrow. */
-function PinFace({ pin, depth }: { pin: MapPin; depth: number }) {
+function PinFace({ pin, depth, size }: { pin: MapPin; depth: number; size: number }) {
   const arrow = changeArrow(pin.change);
   return (
     <>
@@ -86,7 +93,8 @@ function PinFace({ pin, depth }: { pin: MapPin; depth: number }) {
         rank={pin.rank}
         status={pinStatus(pin)}
         depth={depth}
-        size={PIN_SIZE}
+        size={size}
+        showText={size >= PIN_LABEL_MIN_SIZE}
         // The button carries the name.
         role={undefined}
         aria-label={undefined}
@@ -142,6 +150,17 @@ export default function MapLibreMap({
   const selected = useRef(selectedKey);
   selected.current = selectedKey;
   const [pinFaces, setPinFaces] = useState<Array<{ pin: MapPin; el: HTMLElement }>>([]);
+  /**
+   * Side of the pins, from the distance between two neighbouring points on screen: a
+   * 21×21 grid seen whole has points about 15px apart, so its pins shrink to coloured
+   * shapes and grow back (with their number) as the user zooms in.
+   */
+  const [pinSize, setPinSize] = useState(PIN_MAX_SIZE);
+  const pinSizeRef = useRef(pinSize);
+  pinSizeRef.current = pinSize;
+  const pinsRef = useRef(pins);
+  pinsRef.current = pins;
+  const resizePinsRef = useRef<() => void>(() => {});
   const handlers = useRef({ onPinClick, onMapClick, onFail });
   handlers.current = { onPinClick, onMapClick, onFail };
   const areaPoints = area ?? (marker ? [...pins, marker] : pins);
@@ -220,6 +239,22 @@ export default function MapLibreMap({
       fail();
     });
     instance.on('click', (e) => handlers.current.onMapClick?.(e.lngLat.lat, e.lngLat.lng));
+    const resizePins = () => {
+      const current = pinsRef.current;
+      const side = gridSide(current.length);
+      if (side < 2) return setPinSize(PIN_MAX_SIZE);
+      const pb = boundsOf(current, 0);
+      const west = instance.project([pb.minLng, pb.maxLat]);
+      const east = instance.project([pb.maxLng, pb.maxLat]);
+      const south = instance.project([pb.minLng, pb.minLat]);
+      const spacing = Math.max(east.x - west.x, south.y - west.y) / (side - 1);
+      setPinSize(pinSizeFor(spacing));
+    };
+    resizePinsRef.current = resizePins;
+    instance.on('load', resizePins);
+    instance.on('zoom', resizePins);
+    instance.on('resize', resizePins);
+    resizePins();
     map.current = instance;
     return () => {
       clearTimeout(timer);
@@ -253,7 +288,7 @@ export default function MapLibreMap({
       keys.add(pin.key);
       const entry = shown.get(pin.key);
       if (!entry) {
-        const el = pinElement(pin, depth, pin.key === selected.current);
+        const el = pinElement(pin, depth, pin.key === selected.current, pinSizeRef.current);
         el.addEventListener('click', (ev) => {
           ev.stopPropagation();
           handlers.current.onPinClick?.(pin.key);
@@ -302,6 +337,17 @@ export default function MapLibreMap({
     }
   }, [pins, depth, markerLat, markerLng, boundsKey]);
 
+  // Pins that arrive or leave change the grid the size is worked out from.
+  useEffect(() => resizePinsRef.current(), [pins.length]);
+
+  // A new pin size (zoom, or a grid of another size) resizes the buttons in place.
+  useEffect(() => {
+    for (const entry of markers.current.values()) {
+      entry.el.style.width = `${pinSize}px`;
+      entry.el.style.height = `${pinSize}px`;
+    }
+  }, [pinSize, pins, boundsKey]);
+
   // Selecting a pin only moves the ring of the selection: no marker is touched.
   useEffect(() => {
     for (const [key, entry] of markers.current) markSelected(entry.el, key === selectedKey);
@@ -318,7 +364,7 @@ export default function MapLibreMap({
         data-provider={BASE_MAP_PROVIDER.kind}
       />
       {pinFaces.map(({ pin, el }) =>
-        createPortal(<PinFace pin={pin} depth={depth} />, el, pin.key),
+        createPortal(<PinFace pin={pin} depth={depth} size={pinSize} />, el, pin.key),
       )}
     </>
   );

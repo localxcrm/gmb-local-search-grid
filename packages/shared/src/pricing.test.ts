@@ -48,6 +48,9 @@ describe('estimateGeogridCost', () => {
     expect(estimateGeogridCost(7, 'standard')).toBe(0.0294);
     expect(estimateGeogridCost(9, 'priority')).toBe(0.0972);
     expect(estimateGeogridCost(3, 'standard')).toBe(0.0054);
+    // 21×21 = 441 points.
+    expect(estimateGeogridCost(21, 'live')).toBe(0.882);
+    expect(estimateGeogridCost(21, 'standard')).toBe(0.2646);
   });
 
   it('multiplies by keyword count', () => {
@@ -57,6 +60,7 @@ describe('estimateGeogridCost', () => {
 
   it('rejects invalid input', () => {
     expect(() => estimateGeogridCost(4 as GeogridSize, 'live')).toThrow(RangeError);
+    expect(() => estimateGeogridCost(23 as GeogridSize, 'live')).toThrow(RangeError);
     expect(() => estimateGeogridCost(7, 'live', 0)).toThrow(RangeError);
     expect(() => estimateGeogridCost(7, 'live', 1.5)).toThrow(RangeError);
     expect(() => estimateGeogridCost(7, 'turbo' as DataForSeoMode)).toThrow(RangeError);

@@ -100,7 +100,7 @@ export function priceTask(price: DataForSeoPrice, items = 0): number {
   return roundUsd(price.perTask + Math.ceil(items / itemsPerUnit) * perUnit);
 }
 
-const GEOGRID_SIZES = [3, 5, 7, 9] as const;
+const GEOGRID_SIZES = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21] as const;
 export type GeogridSize = (typeof GEOGRID_SIZES)[number];
 
 /** Estimated cost of a geogrid scan: size x size Maps SERPs per keyword. */

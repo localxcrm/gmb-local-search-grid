@@ -1,3 +1,4 @@
+import { GRID_SIZES, MAX_GRID_SIZE, isGridSize, type GridSize } from '@gbp/geo';
 import { z } from 'zod';
 
 /**
@@ -15,8 +16,13 @@ export const HISTORY_FORMAT = 'gbp-maps-extension.history';
 export const HISTORY_VERSION = 1;
 export const MAX_IMPORT_SCANS = 2000;
 
-export const GRID_SIZES = [3, 5, 7, 9] as const;
-export const GridSizeSchema = z.union([z.literal(3), z.literal(5), z.literal(7), z.literal(9)]);
+export { GRID_SIZES };
+/** 3×3 to 21×21, odd sizes only (see `@gbp/geo`). */
+export const GridSizeSchema = z.custom<GridSize>((v) => isGridSize(v), {
+  message: `Grid size must be one of ${GRID_SIZES.join(', ')}`,
+});
+/** Highest row or column index of the largest grid. */
+export const MAX_GRID_INDEX = MAX_GRID_SIZE - 1;
 export const SpacingUnitSchema = z.enum(['mi', 'km']);
 export const GeogridModeSchema = z.enum(['live', 'standard']);
 export const DeviceSchema = z.enum(['desktop', 'mobile']);
@@ -63,8 +69,8 @@ export const CompetitorSchema = z.strictObject({
 export type Competitor = z.infer<typeof CompetitorSchema>;
 
 export const ScanPointSchema = z.strictObject({
-  row: z.number().int().min(0).max(8),
-  col: z.number().int().min(0).max(8),
+  row: z.number().int().min(0).max(MAX_GRID_INDEX),
+  col: z.number().int().min(0).max(MAX_GRID_INDEX),
   lat,
   lng,
   /** `failed`: DataForSEO gave no result for this point (shown grey, left out of the metrics). */
@@ -115,7 +121,7 @@ export const ScanRecordSchema = z
   .refine(
     (s) =>
       s.points.every((p) => p.row < s.gridSize && p.col < s.gridSize) &&
-      new Set(s.points.map((p) => p.row * 9 + p.col)).size === s.points.length,
+      new Set(s.points.map((p) => p.row * s.gridSize + p.col)).size === s.points.length,
     { message: 'each grid cell appears exactly once', path: ['points'] },
   );
 export type ScanRecord = z.infer<typeof ScanRecordSchema>;

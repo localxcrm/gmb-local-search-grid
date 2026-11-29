@@ -5,7 +5,8 @@ import type { MapPin } from './map-model';
 
 /** What the map library was asked to do: no WebGL here, so it is a stand-in. */
 const lib = vi.hoisted(() => {
-  const state = { created: 0, removed: 0, moved: 0, maps: 0 };
+  /** Pixels per degree of the stand-in map (its "zoom"). */
+  const state = { created: 0, removed: 0, moved: 0, maps: 0, pxPerDegree: 100 };
   class Marker {
     readonly element: HTMLElement;
     constructor(options: { element: HTMLElement }) {
@@ -46,6 +47,9 @@ const lib = vi.hoisted(() => {
       return undefined;
     }
     on() {}
+    project([lng, lat]: [number, number]) {
+      return { x: lng * state.pxPerDegree, y: -lat * state.pxPerDegree };
+    }
     remove() {
       this.node.replaceChildren();
     }
@@ -68,7 +72,7 @@ let view: ReturnType<typeof mount> | null = null;
 afterEach(() => {
   view?.unmount();
   view = null;
-  Object.assign(lib.state, { created: 0, removed: 0, moved: 0, maps: 0 });
+  Object.assign(lib.state, { created: 0, removed: 0, moved: 0, maps: 0, pxPerDegree: 100 });
 });
 
 const pin = (key: string, lat: number, lng: number, over: Partial<MapPin> = {}): MapPin => ({
@@ -174,5 +178,34 @@ describe('MapLibreMap markers', () => {
     expect(button('0:0').dataset.at).toBe('0,10');
     expect(button('0:0').getAttribute('aria-pressed')).toBe('true');
     expect(button('0:0').textContent).toContain('1');
+  });
+
+  it('shrinks the pins of a large grid to their band shape, without the number', async () => {
+    // 21 × 21 points 0.1° apart, seen at 150 px per degree: 15 px between neighbours.
+    lib.state.pxPerDegree = 150;
+    const pins: MapPin[] = [];
+    for (let row = 0; row < 21; row++) {
+      for (let col = 0; col < 21; col++) {
+        pins.push(pin(`${row}:${col}`, row / 10, col / 10, { status: 'done', rank: 7 }));
+      }
+    }
+    view = mount(
+      <MapLibreMap pins={pins} depth={20} selectedKey={null} onFail={() => undefined} />,
+    );
+    await settle();
+    const small = button('10:10');
+    expect(small.style.width).toBe('12px');
+    expect(small.querySelector('text')).toBeNull();
+    // Still named for screen readers.
+    expect(small.getAttribute('aria-label')).toContain('7');
+  });
+
+  it('keeps full-size pins with their number when there is room', async () => {
+    view = mount(
+      <MapLibreMap pins={grid(4)} depth={20} selectedKey={null} onFail={() => undefined} />,
+    );
+    await settle();
+    expect(button('0:0').style.width).toBe('28px');
+    expect(button('0:0').querySelector('text')?.textContent).toBe('1');
   });
 });

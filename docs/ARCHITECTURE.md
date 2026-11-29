@@ -95,7 +95,7 @@ sequenceDiagram
 
 ### Geogrid (BYOK DataForSEO)
 
-1. The side panel builds the grid (3x3 to 9x9, configurable spacing) with `@gbp/geo` and asks for a cost estimate (`@gbp/shared` pricing).
+1. The side panel builds the grid (3x3 to 21x21, configurable spacing) with `@gbp/geo` and asks for a cost estimate (`@gbp/shared` pricing).
 2. The user confirms; the service worker refuses with `estimate_changed` if the price changed since the confirmation.
 3. **Live**: `POST /v3/serp/google/maps/live/advanced` per point, concurrency 8, with retry; a timer calls a cheap extension API to keep the service worker alive.
 4. **Economy**: `task_post` for all points; `chrome.alarms` (`geogrid-poll`) checks `tasks_ready` and fetches each result with `task_get/advanced`; tasks that do not show up as ready after a while are requested directly. Survives a browser restart (`onStartup` resumes).

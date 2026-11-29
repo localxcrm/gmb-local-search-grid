@@ -1,7 +1,9 @@
 import { assertValidLatLng, offsetMeters, type LatLng } from './distance.js';
 
-export const GRID_SIZES = [3, 5, 7, 9] as const;
+/** Odd sizes only, so the business sits on the middle point. 21×21 is 441 points. */
+export const GRID_SIZES = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21] as const;
 export type GridSize = (typeof GRID_SIZES)[number];
+export const MAX_GRID_SIZE = 21;
 
 /**
  * Grids are limited to the Web Mercator latitude range that map tiles can render. Near the poles

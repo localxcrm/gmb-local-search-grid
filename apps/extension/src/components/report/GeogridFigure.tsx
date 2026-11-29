@@ -4,6 +4,7 @@ import {
   boundsOf,
   changeArrow,
   graticuleStep,
+  gridSide,
   pinLabel,
   pinTone,
   type MapPin,
@@ -169,7 +170,22 @@ export function PinLayer({
   /** Drawn over a picture: no background, no lat/lng lines. */
   overlay: boolean;
 }) {
-  const r = pins.length > 49 ? 15 : pins.length > 25 ? 17 : 19;
+  // Up to 9×9 the pins keep their fixed sizes; larger grids shrink them to fit between
+  // neighbours (about 12 at 21×21), and the number with them.
+  const side = gridSide(pins.length);
+  const placed = pins.flatMap((p) => (frame.positions[p.key] ? [frame.positions[p.key]!] : []));
+  let gap = Infinity;
+  if (side > 1 && placed.length > 1) {
+    const xs = placed.map((p) => p.x);
+    const ys = placed.map((p) => p.y);
+    gap =
+      Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / (side - 1);
+  }
+  const r = Math.min(
+    pins.length > 49 ? 15 : pins.length > 25 ? 17 : 19,
+    Math.max(6, (gap - 9) / 2),
+  );
+  const font = Math.min(1, r / 15);
   return (
     <svg
       viewBox={`0 0 ${frame.width} ${frame.height}`}
@@ -226,9 +242,9 @@ export function PinLayer({
           >
             <PinShape tone={tone} r={r} />
             <text
-              y={label.length > 2 ? 4 : 5}
+              y={(label.length > 2 ? 4 : 5) * font}
               textAnchor="middle"
-              fontSize={label.length > 2 ? 12 : 15}
+              fontSize={(label.length > 2 ? 12 : 15) * font}
               fontWeight={700}
               fill={pinTextColor(tone)}
             >

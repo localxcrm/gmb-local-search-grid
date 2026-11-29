@@ -1,3 +1,4 @@
+import { MAX_GRID_SIZE } from '@gbp/geo';
 import { z } from 'zod';
 import { MAX_SPACING, MIN_SPACING, SpacingUnitSchema, type Spacing } from '../history/schema';
 import type { StorageAreaLike } from '../platform';
@@ -38,8 +39,8 @@ export function radiusFromSpacing(spacing: number, gridSize: number): number {
 
 /**
  * Radii a grid size accepts, from the spacing limits of a scan (0.05 to 25 of
- * the unit): 25 for 3×3, up to 100 for 9×9. Every size from 3×3 to 9×9
- * therefore takes the largest preset (20).
+ * the unit): 25 for 3×3, 100 for 9×9, 250 for 21×21. Every size therefore
+ * takes the largest preset (20).
  */
 export function radiusLimits(gridSize: number): { min: number; max: number } {
   return {
@@ -137,7 +138,7 @@ export function scanRadiusText(spacing: Spacing, gridSize: number): string {
 export const GEOGRID_PREFS_KEY = 'geogrid:prefs';
 
 export const GeogridPrefsSchema = z.strictObject({
-  radius: z.number().positive().max(radiusLimits(9).max),
+  radius: z.number().positive().max(radiusLimits(MAX_GRID_SIZE).max),
   unit: SpacingUnitSchema,
 });
 export type GeogridPrefs = z.infer<typeof GeogridPrefsSchema>;

@@ -16,7 +16,7 @@ A free Chrome extension for local SEO on Google Maps. It reads what Google Maps 
 
 - **Categories on Maps and Search.** Primary and secondary categories of every business, shown as small badges on Google Maps and in local results on Google Search.
 - **Profile audit.** A quick checklist of the open Business Profile (categories, photos, hours, website, reviews and more).
-- **Geogrid.** Rank of a business over a 3x3 to 9x9 grid of points for a keyword, with average rank, top-3 share and the competitors at every point. Uses your own DataForSEO account; the cost is estimated before you start.
+- **Geogrid.** Rank of a business over a 3x3 to 21x21 grid of points (up to 441) for a keyword, with average rank, top-3 share and the competitors at every point. Uses your own DataForSEO account; the cost is estimated before you start.
 - **Teleport.** Checks the rank at a single point, for free, by opening a normal Maps search there and reading the results Maps loads.
 - **Reviews and posts.** Audits of the reviews and updates the profile has loaded (rating trends, response rate, keywords, posting frequency). "Load all" scrolls the panel for you, only after you click, and the set can be saved and exported to CSV or JSON. Author names and photos are never read.
 - **Local Scan.** Compares the businesses of a Maps search: categories, reviews, distance and the gaps between them.
